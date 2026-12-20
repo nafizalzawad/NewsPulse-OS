@@ -7,3 +7,7 @@ export * from "./adapters/ig-magazine-4-5.js";
 export * from "./adapters/ig-carousel-4-5.js";
 export * from "./adapters/fb-feed-and-breaking.js";
 export * from "./adapters/li-editorial-paper-4-5.js";
+export * from "./adapters/x-split-pane-16-9.js";
+export * from "./adapters/story-vertical-9-16.js";
+export * from "./adapters/telegram-card-16-9.js";
+export * from "./adapters/index.js";
