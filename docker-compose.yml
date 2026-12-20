@@ -32,20 +32,33 @@ services:
     networks:
       - newspulse-internal
 
-  # Placeholder service target — completed in Prompt 14 (Dockerized Linux Playwright + HarfBuzz).
   render-service:
-    profiles: ["render"]
     build:
       context: .
-      dockerfile: apps/render-service/Dockerfile.dev
+      dockerfile: apps/render-service/Dockerfile
     container_name: newspulse-render-service
-    restart: "no"
+    init: true
+    shm_size: "1gb"
+    mem_limit: "1.5g"
+    restart: unless-stopped
     environment:
-      NODE_ENV: development
-      REDIS_URL: "redis://:${REDIS_PASSWORD:?REDIS_PASSWORD must be set in .env}@redis:6379"
-    depends_on:
-      redis:
-        condition: service_healthy
+      NODE_ENV: production
+      PORT: "4010"
+      NEWSPULSE_FONTS_DIR: /usr/local/share/fonts/newspulse
+    ports:
+      - "127.0.0.1:4010:4010"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4010/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     networks:
       - newspulse-internal
 

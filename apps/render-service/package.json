@@ -3,13 +3,24 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Placeholder workspace for the Playwright/HarfBuzz Bangla & card render service.",
+  "description": "Dockerized Linux Playwright Chromium + HarfBuzz Bangla & multi-platform editorial card render service.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "playwright-core": "1.50.0"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "test:visual": "node -e \"console.warn('[render-service] Visual regression suite not configured yet.')\"",
+    "fonts:fetch": "node scripts/fetch-fonts.mjs",
+    "start": "node dist/server.js",
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   }
 }
