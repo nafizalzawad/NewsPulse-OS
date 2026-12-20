@@ -25,6 +25,7 @@ export default tseslint.config(
         Buffer: "readonly",
         console: "readonly",
         fetch: "readonly",
+        performance: "readonly",
         process: "readonly",
         setTimeout: "readonly",
       },
