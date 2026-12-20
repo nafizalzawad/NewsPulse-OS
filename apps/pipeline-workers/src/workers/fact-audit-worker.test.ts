@@ -134,7 +134,9 @@ describe("Stage 3.5 Two-Pass Fact Auditor", () => {
     });
 
     expect(outcome.passed).toBe(true);
-    expect(outcome.riskTier).toBe("TIER_2_SOFT_REVIEW");
+    // Corroborated (2 sources) clean ECONOMY story with safety_confidence=0.97 -> TIER_1_AUTO (held PENDING in beta)
+    expect(outcome.riskTier).toBe("TIER_1_AUTO");
+    expect(outcome.approvalStatus).toBe("PENDING");
     expect(outcome.auditRecord.sponsor_safe).toBe(true);
     expect(outcome.auditRecord.numeric_fidelity_passed).toBe(true);
     expect(env.saved).toHaveLength(1);

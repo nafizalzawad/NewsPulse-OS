@@ -19,6 +19,11 @@ import {
   buildFactAuditorUserPrompt,
   type PassBFactAudit,
 } from "../prompts/fact-auditor.js";
+import {
+  evaluateRiskGate,
+  type RiskApprovalStatus,
+  type RiskGateDecision,
+} from "../lib/risk-gate.js";
 import type { ResolveVisualAndRenderPayload } from "../queues/registry.js";
 
 export const DEFAULT_AUDITOR_MODEL = "gemini-2.0-flash";
@@ -32,12 +37,19 @@ export interface GeneratedPostForAudit {
   cluster_id: string;
   brand_id: string;
   editorial_payload_jsonb: EditorialPayload;
+  /** Solo beta default FALSE: TIER_1_AUTO stays PENDING unless explicitly enabled. */
+  auto_publish_tier1_enabled?: boolean;
+  /** True when a new PR advertiser flight is serving its very first rendered post. */
+  is_first_flight_post?: boolean;
 }
 
 export interface ClusterForAudit {
   id: string;
   org_id: string;
   canonical_headline: string;
+  category?: string;
+  article_count?: number;
+  is_official_press_release?: boolean;
   merged_facts_jsonb: ExtractedFactsBundle;
   extracted_numbers: string[];
 }
@@ -50,6 +62,19 @@ export interface StoredFactAuditRecord extends FactAuditResult {
   repair_attempted: boolean;
   repair_succeeded: boolean;
   redline_summary: string[];
+  risk_reasons: string[];
+  approval_status: RiskApprovalStatus;
+  tragedy_detected: boolean;
+}
+
+export interface Tier3RiskAlert {
+  orgId: string;
+  clusterId: string;
+  generatedPostId: string;
+  reasons: readonly string[];
+  tragedyDetected: boolean;
+  sponsorSafe: boolean;
+  redlineSummary: readonly string[];
 }
 
 export interface FactAuditRepository {
@@ -61,6 +86,7 @@ export interface FactAuditRepository {
     editorialPayload?: EditorialPayload;
     auditRecord: StoredFactAuditRecord;
     riskTier: RiskTier;
+    approvalStatus: RiskApprovalStatus;
     sponsorSafe: boolean;
     safetyConfidence: number;
     clusterId: string;
@@ -94,6 +120,8 @@ export interface FactAuditWorkerDeps {
   runPassBLlmFn?: (request: PassBLlmRequest) => Promise<unknown>;
   /** Optional single automatic repair callback delegating back to Stage 3 with exact redline diffs. */
   repairDraftFn?: (request: EditorialRepairRequest) => Promise<EditorialPayload>;
+  /** Immediate Telegram alert callback invoked whenever Risk Gate assigns TIER_3_MANDATORY_HITL. */
+  onTier3TelegramAlert?: (alert: Tier3RiskAlert) => Promise<void> | void;
   apiKey?: string;
   model?: string;
   fetchFn?: typeof fetch;
@@ -107,6 +135,9 @@ export interface FactAuditOutcome {
   repairAttempted: boolean;
   repairSucceeded: boolean;
   riskTier: RiskTier;
+  approvalStatus: RiskApprovalStatus;
+  riskReasons: string[];
+  immediateAlertSent: boolean;
   auditRecord: StoredFactAuditRecord;
   renderEnqueued: boolean;
 }
@@ -180,9 +211,12 @@ function buildRedlineSummary(passA: NumericGuardResult, passB: PassBFactAudit): 
 function combineAuditVerdict(
   passA: NumericGuardResult,
   passB: PassBFactAudit,
+  draft: EditorialPayload,
+  cluster: ClusterForAudit,
+  post: GeneratedPostForAudit,
   repairAttempted: boolean,
   repairSucceeded: boolean,
-): StoredFactAuditRecord {
+): { record: StoredFactAuditRecord; riskGate: RiskGateDecision } {
   const redlineSummary = buildRedlineSummary(passA, passB);
 
   const combinedUngrounded = Array.from(
@@ -203,22 +237,31 @@ function combineAuditVerdict(
     passB.ungrounded_claims.length === 0 &&
     passB.defamation_or_legal_risk_flags.length === 0;
 
-  // Law #5: Default-closed sponsor safety gating.
-  const sponsorSafe =
-    passB.sponsor_safe &&
-    passB.safety_confidence >= MIN_SPONSOR_SAFE_CONFIDENCE &&
-    passB.tragedy_signals.length === 0;
-
-  const riskTier: RiskTier =
-    !passed || passB.tragedy_signals.length > 0 || passB.defamation_or_legal_risk_flags.length > 0
-      ? "TIER_3_MANDATORY_HITL"
-      : sponsorSafe
-        ? "TIER_2_SOFT_REVIEW"
-        : "TIER_3_MANDATORY_HITL";
-
   const effectiveFidelity = passA.numeric_fidelity_passed
     ? passB.fidelity_score
     : Math.min(passB.fidelity_score, 0.5);
+
+  const scanText = [
+    cluster.canonical_headline,
+    draft.headline,
+    draft.caption_text,
+    ...cluster.merged_facts_jsonb.key_facts.map((f) => f.fact),
+  ].join(" ");
+
+  const riskGate = evaluateRiskGate({
+    auditPassed: passed,
+    fidelityScore: effectiveFidelity,
+    category: cluster.category ?? cluster.merged_facts_jsonb.category,
+    headlineAndFactsText: scanText,
+    articleCount: cluster.article_count ?? cluster.merged_facts_jsonb.corroboration_count,
+    isOfficialPressRelease: cluster.is_official_press_release ?? false,
+    safetyConfidence: passB.safety_confidence,
+    llmSponsorSafe: passB.sponsor_safe,
+    tragedySignals: passB.tragedy_signals,
+    defamationOrLegalRiskFlags: passB.defamation_or_legal_risk_flags,
+    isFirstFlightPost: post.is_first_flight_post ?? false,
+    autoPublishTier1Enabled: post.auto_publish_tier1_enabled ?? false,
+  });
 
   const canonical = FactAuditResultSchema.parse({
     passed,
@@ -226,21 +269,27 @@ function combineAuditVerdict(
     extracted_source_numbers: passA.extracted_source_numbers,
     extracted_draft_numbers: passA.extracted_draft_numbers,
     ungrounded_claims: combinedUngrounded,
-    tragedy_signals: passB.tragedy_signals,
-    sponsor_safe: sponsorSafe,
+    tragedy_signals: riskGate.detectedTragedySignals,
+    sponsor_safe: riskGate.sponsorSafe,
     safety_confidence: passB.safety_confidence,
-    risk_tier: riskTier,
+    risk_tier: riskGate.riskTier,
   });
 
   return {
-    ...canonical,
-    numeric_fidelity_passed: passA.numeric_fidelity_passed,
-    numeric_mismatches: passA.mismatches,
-    unattributed_quotes: passA.unattributed_quotes,
-    defamation_or_legal_risk_flags: passB.defamation_or_legal_risk_flags,
-    repair_attempted: repairAttempted,
-    repair_succeeded: repairSucceeded,
-    redline_summary: redlineSummary,
+    record: {
+      ...canonical,
+      numeric_fidelity_passed: passA.numeric_fidelity_passed,
+      numeric_mismatches: passA.mismatches,
+      unattributed_quotes: passA.unattributed_quotes,
+      defamation_or_legal_risk_flags: passB.defamation_or_legal_risk_flags,
+      repair_attempted: repairAttempted,
+      repair_succeeded: repairSucceeded,
+      redline_summary: redlineSummary,
+      risk_reasons: riskGate.reasons,
+      approval_status: riskGate.approvalStatus,
+      tragedy_detected: riskGate.tragedyDetected,
+    },
+    riskGate,
   };
 }
 
@@ -298,7 +347,9 @@ export async function processFactAudit(
 
   let activeDraft = post.editorial_payload_jsonb;
   let { passA, passB } = await evaluateDraft(activeDraft);
-  let verdict = combineAuditVerdict(passA, passB, false, false);
+  let combined = combineAuditVerdict(passA, passB, activeDraft, cluster, post, false, false);
+  let verdict = combined.record;
+  let riskGate = combined.riskGate;
   let repairAttempted = false;
   let repairSucceeded = false;
 
@@ -314,15 +365,24 @@ export async function processFactAudit(
     const reEval = await evaluateDraft(repairedDraft);
     passA = reEval.passA;
     passB = reEval.passB;
-    const reVerdict = combineAuditVerdict(passA, passB, true, false);
-    if (reVerdict.passed) {
+    const reCombined = combineAuditVerdict(passA, passB, repairedDraft, cluster, post, true, false);
+    if (reCombined.record.passed) {
       repairSucceeded = true;
       activeDraft = repairedDraft;
-      verdict = combineAuditVerdict(passA, passB, true, true);
+      combined = combineAuditVerdict(passA, passB, repairedDraft, cluster, post, true, true);
+      verdict = combined.record;
+      riskGate = combined.riskGate;
     } else {
       verdict = {
-        ...reVerdict,
+        ...reCombined.record,
         risk_tier: "TIER_3_MANDATORY_HITL",
+        approval_status: "PENDING",
+      };
+      riskGate = {
+        ...reCombined.riskGate,
+        riskTier: "TIER_3_MANDATORY_HITL",
+        approvalStatus: "PENDING",
+        requiresImmediateTelegramAlert: true,
       };
     }
   }
@@ -333,10 +393,25 @@ export async function processFactAudit(
     ...(repairSucceeded ? { editorialPayload: activeDraft } : {}),
     auditRecord: verdict,
     riskTier: verdict.risk_tier,
+    approvalStatus: riskGate.approvalStatus,
     sponsorSafe: verdict.sponsor_safe,
     safetyConfidence: verdict.safety_confidence,
     clusterId: cluster.id,
   });
+
+  let immediateAlertSent = false;
+  if (riskGate.requiresImmediateTelegramAlert && deps.onTier3TelegramAlert) {
+    await deps.onTier3TelegramAlert({
+      orgId,
+      clusterId: cluster.id,
+      generatedPostId: post.id,
+      reasons: riskGate.reasons,
+      tragedyDetected: riskGate.tragedyDetected,
+      sponsorSafe: verdict.sponsor_safe,
+      redlineSummary: verdict.redline_summary,
+    });
+    immediateAlertSent = true;
+  }
 
   let renderEnqueued = false;
   if (deps.renderQueue) {
@@ -362,6 +437,9 @@ export async function processFactAudit(
     repairAttempted,
     repairSucceeded,
     riskTier: verdict.risk_tier,
+    approvalStatus: riskGate.approvalStatus,
+    riskReasons: riskGate.reasons,
+    immediateAlertSent,
     auditRecord: verdict,
     renderEnqueued,
   };
