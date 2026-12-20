@@ -3,18 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Shared typography, color, spacing, and layout tokens for NewsPulse OS.",
+  "description": "Deterministic design-token compiler, WCAG 2.1 contrast math, sponsor SVG selector, and brand presets for NewsPulse OS v2.0.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
   },
+  "dependencies": {
+    "@newspulse/shared-contracts": "workspace:*"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   }
 }
