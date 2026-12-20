@@ -14,6 +14,7 @@
     "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.next', { recursive: true, force: true }); })\""
   },
   "dependencies": {
+    "@newspulse/ad-decision-engine": "workspace:*",
     "@newspulse/design-tokens": "workspace:*",
     "@newspulse/shared-contracts": "workspace:*",
     "@supabase/ssr": "^0.6.1",

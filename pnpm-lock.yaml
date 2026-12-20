@@ -256,6 +256,9 @@ importers:
 
   apps/web-dashboard:
     dependencies:
+      '@newspulse/ad-decision-engine':
+        specifier: workspace:*
+        version: link:../../packages/ad-decision-engine
       '@newspulse/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
