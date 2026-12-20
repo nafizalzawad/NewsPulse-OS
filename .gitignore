@@ -22,6 +22,10 @@ playwright-report/
 test-results/
 blob-report/
 
+# Python cache (e.g., skill helper scripts)
+__pycache__/
+*.py[cod]
+
 # Logs
 *.log
 npm-debug.log*

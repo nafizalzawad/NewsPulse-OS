@@ -121,6 +121,9 @@ pnpm format
 # Lint root config files explicitly
 pnpm lint:root
 
+# Audit installed agent skills (YAML frontmatter, count <= 18, metadata < 3,500 tokens)
+node scripts/harness/audit-skills.mjs
+
 # Remove build artifacts across all workspaces
 pnpm clean
 ```
@@ -131,6 +134,30 @@ pnpm clean
 pnpm turbo typecheck --filter=@newspulse/shared-contracts
 pnpm turbo build --filter=@newspulse/render-service...
 ```
+
+---
+
+## Agent Skills Stack (`.agents/skills/`)
+
+Installed strictly via targeted allowlists (no `--all`). Lockfile: [`skills-lock.json`](skills-lock.json).
+
+- **14 / 15** pre-custom skills installed (**17 / 18** including 3 reserved custom skill slots)
+- Startup metadata (`name` + `description`): **5,069 chars (~1,268 tokens, limit < 3,500)**
+- Audit anytime with: `node scripts/harness/audit-skills.mjs`
+
+| Skill                                                                                 | Source                                      |
+| ------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `ui-ux-pro-max`                                                                       | `nextlevelbuilder/ui-ux-pro-max-skill`      |
+| `frontend-design`                                                                     | `anthropics/skills`                         |
+| `vercel-react-best-practices`, `web-design-guidelines`, `vercel-composition-patterns` | `vercel-labs/agent-skills`                  |
+| `next-cache-components-optimizer`                                                     | `vercel/next.js`                            |
+| `supabase`, `supabase-postgres-best-practices`                                        | `supabase/agent-skills`                     |
+| `playwright-skill`                                                                    | `lackeyjb/playwright-skill`                 |
+| `firecrawl-build-scrape`, `firecrawl-build-interact`                                  | `firecrawl/skills`                          |
+| `workers-best-practices`, `cf-cli`                                                    | `cloudflare/skills` (Workers & R2 CLI only) |
+| `remotion-best-practices`                                                             | `remotion-dev/skills`                       |
+
+> **Plugin Note:** `obra/superpowers` is managed via the Antigravity Agent Marketplace plugin registry (`antigravity-plugins-partners/plugin/superpowers`) rather than unpacked into `.agents/skills/` to keep the skill count and startup token budget within limits.
 
 ---
 
@@ -145,6 +172,7 @@ pnpm turbo build --filter=@newspulse/render-service...
 
 ## Milestone Log
 
-| Date       | Milestone                    | Summary                                                                                                                                              |
-| ---------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-20 | v0.1.0 — Monorepo Foundation | Initialized `pnpm` + Turborepo monorepo, exact v2.0 directory skeleton, strict TS/ESLint/Prettier/Vitest configs, `.env.example`, and `main` branch. |
+| Date       | Milestone                    | Summary                                                                                                                                                            |
+| ---------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-20 | v0.2.0 — Antigravity Skills  | Installed 14 allowlisted skills into `.agents/skills/`, added `skills-lock.json` and `scripts/harness/audit-skills.mjs` (~1,268 startup tokens, 14/15 pre-custom). |
+| 2026-12-20 | v0.1.0 — Monorepo Foundation | Initialized `pnpm` + Turborepo monorepo, exact v2.0 directory skeleton, strict TS/ESLint/Prettier/Vitest configs, `.env.example`, and `main` branch.               |

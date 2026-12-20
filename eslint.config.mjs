@@ -12,11 +12,21 @@ export default tseslint.config(
       "**/coverage/**",
       "**/playwright-report/**",
       "**/test-results/**",
+      ".agents/skills/**",
       "pnpm-lock.yaml",
     ],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        process: "readonly",
+      },
+    },
+  },
   {
     languageOptions: {
       ecmaVersion: 2023,
