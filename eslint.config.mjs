@@ -12,12 +12,25 @@ export default tseslint.config(
       "**/coverage/**",
       "**/playwright-report/**",
       "**/test-results/**",
+      "**/next-env.d.ts",
       ".agents/skills/**",
       "pnpm-lock.yaml",
     ],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,
+  {
+    files: ["**/apps/web-dashboard/src/**/*.{ts,tsx}"],
+    languageOptions: {
+      globals: {
+        document: "readonly",
+        KeyboardEvent: "readonly",
+        process: "readonly",
+        URL: "readonly",
+        window: "readonly",
+      },
+    },
+  },
   {
     files: ["**/scripts/**/*.mjs", "**/tests/**/*.mjs"],
     languageOptions: {

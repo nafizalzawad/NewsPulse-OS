@@ -15,6 +15,7 @@ out/
 .next/
 .turbo/
 *.tsbuildinfo
+next-env.d.ts
 
 # Test & Verification Artifacts
 coverage/
