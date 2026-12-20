@@ -18,6 +18,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run",
+    "test:integration": "node scripts/verify-render-pool.mjs",
     "test:visual": "node -e \"console.warn('[render-service] Visual regression suite not configured yet.')\"",
     "fonts:fetch": "node scripts/fetch-fonts.mjs",
     "start": "node dist/server.js",
