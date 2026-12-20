@@ -19,6 +19,7 @@
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   },
   "devDependencies": {
+    "@supabase/supabase-js": "2.120.1",
     "supabase": "3.7.0"
   }
 }
