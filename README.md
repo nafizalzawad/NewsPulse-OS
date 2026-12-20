@@ -127,6 +127,9 @@ node scripts/harness/audit-skills.mjs
 # Audit progressive rules (AGENTS.md <= 110 target / <= 120 hard cap, scoped YAML frontmatter)
 node scripts/harness/audit-rules.mjs
 
+# Run deterministic Antigravity harness hook smoke tests
+node scripts/harness/smoke-test-harness.mjs
+
 # Remove build artifacts across all workspaces
 pnpm clean
 ```
@@ -191,6 +194,15 @@ Workspace MCP servers are declared in [`.agents/mcp_config.json`](.agents/mcp_co
 
 ---
 
+## Deterministic Harness Hooks (`.agents/hooks.json`)
+
+- **PreToolUse** ([`hook-pre-tool-guard.mjs`](scripts/harness/hook-pre-tool-guard.mjs)): blocks destructive shell commands (`rm -rf`, `git push --force`, `DROP TABLE`/`DROP DATABASE`, `supabase db reset --linked`, `curl/wget | bash`), hardcoded secrets, banned render engines inside `apps/render-service/`, and edits to `*.frozen.test.ts` (unless `HARNESS_ALLOW_TEST_EDIT=1`).
+- **PostToolUse** ([`hook-post-tool-check.mjs`](scripts/harness/hook-post-tool-check.mjs)): runs targeted `pnpm turbo typecheck --filter=<pkg>` on `.ts`/`.tsx` edits and static syntax + RLS checks on `.sql` edits.
+- **Stop** ([`hook-stop-verify.mjs`](scripts/harness/hook-stop-verify.mjs)): runs `pnpm turbo typecheck` and affected `vitest` suites on modified code files with a hard kill switch at **4 consecutive stop rejections** (`HARNESS_MAX_RETRIES_REACHED`) tracked in `.agents/.hook-state.json`.
+- Verify anytime with: `node scripts/harness/smoke-test-harness.mjs` (16/16 checks).
+
+---
+
 ## Git Workflow
 
 - Default branch: `main`
@@ -204,6 +216,7 @@ Workspace MCP servers are declared in [`.agents/mcp_config.json`](.agents/mcp_co
 
 | Date       | Milestone                    | Summary                                                                                                                                                            |
 | ---------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-20 | v0.6.0 — Harness Hooks       | Added `.agents/hooks.json`, `hook-pre-tool-guard.mjs`, `hook-post-tool-check.mjs`, `hook-stop-verify.mjs`, and `smoke-test-harness.mjs` (16/16 passing).           |
 | 2026-12-20 | v0.5.0 — Progressive Rules   | Added root `AGENTS.md` (61 lines), 5 scoped `model_decision` rules in `.agents/rules/`, and `scripts/harness/audit-rules.mjs`.                                     |
 | 2026-12-20 | v0.4.0 — MCP Config & Policy | Added `.agents/mcp_config.json` (`supabase`, `github`, `playwright`, `context7` with zero hardcoded secrets) and `docs/MCP_SETUP_CHECKLIST.md`.                    |
 | 2026-12-20 | v0.3.0 — Proprietary Skills  | Added `newspulse-design-system-lock`, `newspulse-bangla-harfbuzz-renderer`, and `newspulse-dynamic-pr-adops`; updated `audit-skills.mjs` (17/18, ~1,566 tokens).   |

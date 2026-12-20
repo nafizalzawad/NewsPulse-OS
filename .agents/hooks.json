@@ -1,0 +1,39 @@
+{
+  "newspulse-pre-tool-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/harness/hook-pre-tool-guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "newspulse-post-tool-check": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/harness/hook-post-tool-check.mjs",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  },
+  "newspulse-stop-verify": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ../scripts/harness/hook-stop-verify.mjs",
+        "timeout": 120
+      }
+    ]
+  }
+}

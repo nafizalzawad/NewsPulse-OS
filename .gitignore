@@ -26,6 +26,9 @@ blob-report/
 __pycache__/
 *.py[cod]
 
+# Ephemeral Antigravity hook loop state
+.agents/.hook-state.json
+
 # Logs
 *.log
 npm-debug.log*
