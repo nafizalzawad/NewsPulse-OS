@@ -282,6 +282,51 @@ export function buildRenderServer(options: RenderServerOptions = {}): FastifyIns
     }
   });
 
+  const RenderPdfBodySchema = z
+    .object({
+      html: z
+        .string()
+        .min(20)
+        .max(8 * 1024 * 1024),
+      landscape: z.boolean().optional(),
+    })
+    .strict();
+
+  app.post("/v2/render-pdf", { preHandler: requireServiceKey }, async (req, reply) => {
+    let parsedPdf;
+    try {
+      parsedPdf = RenderPdfBodySchema.parse(req.body);
+    } catch (err: unknown) {
+      if (err instanceof z.ZodError) {
+        return reply.code(400).send({ error: "INVALID_PDF_PAYLOAD", issues: err.issues });
+      }
+      throw err;
+    }
+
+    const fontsCss = getLocalFontsCss();
+    const htmlWithFonts = parsedPdf.html.includes("</head>")
+      ? parsedPdf.html.replace("</head>", `<style>${fontsCss}</style></head>`)
+      : `<style>${fontsCss}</style>${parsedPdf.html}`;
+
+    const pdfBuffer = await pool.withContext(async ({ page }) => {
+      await page.setContent(htmlWithFonts, { waitUntil: "domcontentloaded" });
+      await page.evaluate("document.fonts.ready");
+      const raw = await page.pdf({
+        format: "A4",
+        landscape: parsedPdf.landscape ?? true,
+        printBackground: true,
+        margin: { top: "10mm", right: "10mm", bottom: "10mm", left: "10mm" },
+      });
+      return Buffer.isBuffer(raw) ? raw : Buffer.from(raw);
+    });
+
+    return reply
+      .code(200)
+      .header("Content-Type", "application/pdf")
+      .header("Cache-Control", "no-store")
+      .send(pdfBuffer);
+  });
+
   app.addHook("onClose", async () => {
     if (!options.pool) {
       await pool.close();
