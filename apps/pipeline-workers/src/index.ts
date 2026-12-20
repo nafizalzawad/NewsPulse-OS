@@ -18,11 +18,14 @@ export * from "./lib/idempotency.js";
 export * from "./lib/cost-circuit-breaker.js";
 export * from "./lib/embeddings.js";
 export * from "./lib/fact-extractor.js";
+export * from "./lib/numeric-guard.js";
 export * from "./prompts/editorial-rewriter.js";
+export * from "./prompts/fact-auditor.js";
 export * from "./queues/registry.js";
 export * from "./workers/ingest-worker.js";
 export * from "./workers/cluster-worker.js";
 export * from "./workers/editorial-worker.js";
+export * from "./workers/fact-audit-worker.js";
 
 export const PIPELINE_WORKERS_PACKAGE = "@newspulse/pipeline-workers" as const;
 
