@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Database schema definitions, migrations, and typed query helpers for NewsPulse OS.",
+  "description": "Database schema definitions, Supabase config, and migrations for NewsPulse OS v2.0.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -14,8 +14,8 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
-    "test": "vitest run --passWithNoTests",
-    "db:migrate": "node -e \"console.warn('[db-schema] No migrations configured yet.')\"",
+    "test": "vitest run",
+    "db:migrate": "supabase migration up --local",
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   }
 }
