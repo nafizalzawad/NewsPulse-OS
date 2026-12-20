@@ -1,0 +1,57 @@
+name: newspulse-os
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: newspulse-redis
+    restart: unless-stopped
+    command:
+      [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--appendfsync",
+        "everysec",
+        "--maxmemory-policy",
+        "noeviction",
+        "--requirepass",
+        "${REDIS_PASSWORD:?REDIS_PASSWORD must be set in .env}",
+      ]
+    environment:
+      REDIS_PASSWORD: "${REDIS_PASSWORD:?REDIS_PASSWORD must be set in .env}"
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", 'redis-cli -a "$$REDIS_PASSWORD" ping | grep -q PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      - newspulse-internal
+
+  # Placeholder service target — completed in Prompt 14 (Dockerized Linux Playwright + HarfBuzz).
+  render-service:
+    profiles: ["render"]
+    build:
+      context: .
+      dockerfile: apps/render-service/Dockerfile.dev
+    container_name: newspulse-render-service
+    restart: "no"
+    environment:
+      NODE_ENV: development
+      REDIS_URL: "redis://:${REDIS_PASSWORD:?REDIS_PASSWORD must be set in .env}@redis:6379"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - newspulse-internal
+
+volumes:
+  redis_data:
+
+networks:
+  newspulse-internal:
+    driver: bridge
