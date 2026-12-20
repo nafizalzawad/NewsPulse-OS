@@ -213,7 +213,11 @@ importers:
         specifier: 3.7.0
         version: 3.7.0
 
-  packages/design-tokens: {}
+  packages/design-tokens:
+    dependencies:
+      '@newspulse/shared-contracts':
+        specifier: workspace:*
+        version: link:../shared-contracts
 
   packages/shared-contracts:
     dependencies:
