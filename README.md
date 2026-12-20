@@ -164,6 +164,17 @@ Installed strictly via targeted allowlists (no `--all`). Lockfile: [`skills-lock
 
 ---
 
+## MCP Servers & Permissions
+
+Workspace MCP servers are declared in [`.agents/mcp_config.json`](.agents/mcp_config.json) (zero hardcoded secrets) with interactive `/mcp` auth steps and recommended `/permissions` policies in [`docs/MCP_SETUP_CHECKLIST.md`](docs/MCP_SETUP_CHECKLIST.md):
+
+- `supabase` — remote Streamable HTTP (`disabledTools` blocks destructive project/branch/notebook deletes)
+- `github` — remote Streamable HTTP (`enabledTools` allows read + branch + PR + issue tools only)
+- `playwright` — local stdio (`@playwright/mcp@latest --isolated`)
+- `context7` — remote Streamable HTTP live docs lookup
+
+---
+
 ## Git Workflow
 
 - Default branch: `main`
@@ -177,6 +188,7 @@ Installed strictly via targeted allowlists (no `--all`). Lockfile: [`skills-lock
 
 | Date       | Milestone                    | Summary                                                                                                                                                            |
 | ---------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-20 | v0.4.0 — MCP Config & Policy | Added `.agents/mcp_config.json` (`supabase`, `github`, `playwright`, `context7` with zero hardcoded secrets) and `docs/MCP_SETUP_CHECKLIST.md`.                    |
 | 2026-12-20 | v0.3.0 — Proprietary Skills  | Added `newspulse-design-system-lock`, `newspulse-bangla-harfbuzz-renderer`, and `newspulse-dynamic-pr-adops`; updated `audit-skills.mjs` (17/18, ~1,566 tokens).   |
 | 2026-12-20 | v0.2.0 — Antigravity Skills  | Installed 14 allowlisted skills into `.agents/skills/`, added `skills-lock.json` and `scripts/harness/audit-skills.mjs` (~1,268 startup tokens, 14/15 pre-custom). |
 | 2026-12-20 | v0.1.0 — Monorepo Foundation | Initialized `pnpm` + Turborepo monorepo, exact v2.0 directory skeleton, strict TS/ESLint/Prettier/Vitest configs, `.env.example`, and `main` branch.               |
