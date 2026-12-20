@@ -353,6 +353,7 @@ function buildFbCss(isBreaking: boolean): string {
     letter-spacing: 0;
     color: #FFFFFF;
     word-break: break-word;
+    padding-bottom: 6px;
   }
   .fb-headline[data-lang="EN"] {
     font-family: var(--font-en-serif);

@@ -35,6 +35,7 @@ const RenderBatchEnvelopeSchema = z
 export interface RenderServerOptions {
   internalServiceKey?: string;
   fontsDir?: string;
+  fontsHttpBaseUrl?: string;
   pool?: ChromiumBrowserPool;
   uploader?: RenderUploader;
   localStorageDir?: string;
@@ -106,11 +107,13 @@ export function buildRenderServer(options: RenderServerOptions = {}): FastifyIns
     });
   const uploader = options.uploader ?? createR2Uploader({ localStorageDir });
 
+  const fontsHttpBaseUrl =
+    options.fontsHttpBaseUrl ?? `http://127.0.0.1:${process.env["PORT"] ?? "4010"}/fonts`;
   let cachedFontsCss: string | null = null;
   const getLocalFontsCss = (): string => {
     if (cachedFontsCss === null) {
       try {
-        cachedFontsCss = buildLocalFontsCss({ fontsDir });
+        cachedFontsCss = buildLocalFontsCss({ fontsDir, httpBaseUrl: fontsHttpBaseUrl });
       } catch {
         cachedFontsCss = "";
       }
@@ -178,6 +181,7 @@ export function buildRenderServer(options: RenderServerOptions = {}): FastifyIns
     }
     return reply
       .header("Content-Type", getFontMimeType(safePath))
+      .header("Access-Control-Allow-Origin", "*")
       .header("Cache-Control", "public, max-age=31536000, immutable")
       .send(fs.createReadStream(safePath));
   });

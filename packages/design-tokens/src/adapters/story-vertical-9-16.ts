@@ -285,6 +285,7 @@ function buildStoryCss(adActive: boolean): string {
     letter-spacing: 0;
     color: #F8FAFC;
     word-break: break-word;
+    padding-bottom: 6px;
   }
   .story-headline[data-lang="EN"] {
     font-family: var(--font-en-serif);

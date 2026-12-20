@@ -1,0 +1,597 @@
+[
+  {
+    "id": "case-01",
+    "group": "conjuncts",
+    "title": "Dense Conjuncts — IG Magazine (17 words)",
+    "adapterId": "ig_magazine_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BN",
+      "category": "Economy",
+      "kicker": "অর্থনীতি",
+      "headline": "বৈষম্যবিরোধী আন্দোলনের পর বিশ্ববিদ্যালয়ের অর্থনৈতিক কাঠামো ও মন্ত্রণালয়ের প্রতিদ্বন্দ্বিতাপূর্ণ সংস্কার পরিকল্পনায় নতুন স্বাস্থ্যবিধি ও ব্যাংকিং নীতিমালা ঘোষণা",
+      "highlight_token": "১৭ শব্দ",
+      "executive_bullets": [
+        "মন্ত্রণালয়ের অর্থনৈতিক সংস্কার কমিটির সুপারিশ অনুমোদিত হয়েছে",
+        "বিশ্ববিদ্যালয় পর্যায়ে স্বচ্ছ আর্থিক ব্যবস্থাপনা চালু হচ্ছে"
+      ],
+      "source_credit": "Prothom Alo",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "সংস্কার পরিকল্পনার বিস্তারিত বিশ্লেষণ।",
+      "hashtags": ["#Bangladesh", "#Economy"]
+    }
+  },
+  {
+    "id": "case-02",
+    "group": "conjuncts",
+    "title": "Liquidity & Inflation — FB Feed (16 words)",
+    "adapterId": "fb_feed_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BN",
+      "category": "Banking",
+      "kicker": "ব্যাংকিং",
+      "headline": "ব্যাংকিং খাতে তারল্য সংকট ও মূল্যস্ফীতি নিয়ন্ত্রণে কেন্দ্রীয় ব্যাংকের কঠোর অর্থনৈতিক সংস্কার ও প্রতিদ্বন্দ্বিতাপূর্ণ নীতিগত পদক্ষেপ",
+      "highlight_token": "তারল্য সংকট",
+      "executive_bullets": [
+        "নীতি সুদহার বৃদ্ধির পর আন্তঃব্যাংক মুদ্রাবাজারে প্রভাব পড়েছে",
+        "মূল্যস্ফীতি নিয়ন্ত্রণে তদারকি জোরদার করেছে বাংলাদেশ ব্যাংক"
+      ],
+      "source_credit": "Bonik Barta",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "ব্যাংকিং খাতের সর্বশেষ পরিস্থিতি।",
+      "hashtags": ["#Banking", "#Inflation"]
+    }
+  },
+  {
+    "id": "case-03",
+    "group": "conjuncts",
+    "title": "Stacked Vowel Signs — X Split-Pane (16 words)",
+    "adapterId": "x_split_pane_16_9_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BN",
+      "category": "Policy",
+      "kicker": "নীতিমালা",
+      "headline": "স্বাস্থ্যবিধি ও বিশ্ববিদ্যালয়ের প্রতিদ্বন্দ্বিতাপূর্ণ গবেষণা কার্যক্রমে মন্ত্রণালয়ের নতুন অর্থনৈতিক প্রণোদনা ও ডিজিটাল রূপান্তর পরিকল্পনা অনুমোদন",
+      "highlight_token": "নতুন প্রণোদনা",
+      "executive_bullets": [
+        "গবেষণা খাতে বরাদ্দ ২৫ শতাংশ বাড়ানো হয়েছে",
+        "বিশ্ববিদ্যালয়গুলোতে আধুনিক ল্যাবরেটরি স্থাপন করা হবে"
+      ],
+      "source_credit": "The Daily Star",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "গবেষণা খাতে নতুন বরাদ্দ।",
+      "hashtags": ["#Policy", "#Education"]
+    }
+  },
+  {
+    "id": "case-04",
+    "group": "conjuncts",
+    "title": "Dense Conjuncts — Stories 9:16 (18 words)",
+    "adapterId": "story_vertical_9_16_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BN",
+      "category": "National",
+      "kicker": "বিশেষ প্রতিবেদন",
+      "headline": "বৈষম্যবিরোধী অর্থনৈতিক কর্মসূচির আওতায় মন্ত্রণালয়ের তত্ত্বাবধানে বিশ্ববিদ্যালয়ের শিক্ষার্থী ও তরুণ উদ্যোক্তাদের জন্য প্রতিদ্বন্দ্বিতাপূর্ণ ব্যাংকিং সহায়তা ও স্বাস্থ্যবিধি নির্দেশনা",
+      "highlight_token": "বিশেষ কর্মসূচি",
+      "executive_bullets": [
+        "তরুণ উদ্যোক্তাদের জন্য স্বল্প সুদে ঋণ সুবিধা চালু হচ্ছে",
+        "সারাদেশের বিশ্ববিদ্যালয়ে নতুন প্রশিক্ষণ কেন্দ্র স্থাপন"
+      ],
+      "source_credit": "bdnews24",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "বিস্তারিত জানতে স্টোরি দেখুন।",
+      "hashtags": ["#Bangladesh", "#Youth"]
+    }
+  },
+  {
+    "id": "case-05",
+    "group": "conjuncts",
+    "title": "Dense Conjuncts — Telegram AAA (16 words)",
+    "adapterId": "telegram_card_16_9_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BN",
+      "category": "Macro",
+      "kicker": "সতর্কবার্তা",
+      "headline": "ব্যাংকিং খাতে তারল্য সংকট ও মূল্যস্ফীতি নিয়ন্ত্রণে অর্থনৈতিক মন্ত্রণালয়ের জরুরি প্রতিদ্বন্দ্বিতাপূর্ণ পুনর্গঠন ও স্বচ্ছতা নীতিমালা",
+      "highlight_token": "জরুরি নীতি",
+      "executive_bullets": [
+        "তারল্য ব্যবস্থাপনায় নতুন তদারকি কাঠামো",
+        "মূল্যস্ফীতি কমাতে সমন্বিত বাজার মনিটরিং"
+      ],
+      "source_credit": "Financial Express",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "টেলিগ্রাম ব্রিফিং।",
+      "hashtags": ["#Macro", "#Finance"]
+    }
+  },
+  {
+    "id": "case-06",
+    "group": "bilingual",
+    "title": "GDP 6.5% Bilingual — IG Magazine",
+    "adapterId": "ig_magazine_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BILINGUAL",
+      "category": "Economy",
+      "kicker": "GDP পূর্বাভাস",
+      "headline": "চলতি অর্থবছরে বাংলাদেশের GDP ৬.৫% প্রবৃদ্ধির নতুন পূর্বাভাস দিল বিশ্বব্যাংক",
+      "highlight_token": "GDP ৬.৫%",
+      "executive_bullets": [
+        "রপ্তানি আয় ও রেমিট্যান্স প্রবৃদ্ধি ইতিবাচক ধারায়",
+        "শিল্প খাতের উৎপাদন পুনরুদ্ধারের ইঙ্গিত"
+      ],
+      "source_credit": "World Bank",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "বিশ্বব্যাংকের GDP পূর্বাভাস।",
+      "hashtags": ["#GDP", "#Bangladesh"]
+    }
+  },
+  {
+    "id": "case-07",
+    "group": "bilingual",
+    "title": "+50 bps Repo Rate — LinkedIn Paper",
+    "adapterId": "li_editorial_paper_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BILINGUAL",
+      "category": "Monetary Policy",
+      "kicker": "রেপো রেট",
+      "headline": "মূল্যস্ফীতি নিয়ন্ত্রণে +50 bps রেপো রেট বাড়াল বাংলাদেশ ব্যাংক",
+      "highlight_token": "+50 bps",
+      "executive_bullets": [
+        "আন্তঃব্যাংক কল মানি রেট দ্রুত সমন্বয় হয়েছে",
+        "রপ্তানি খাতের অর্থায়ন সুবিধা অপরিবর্তিত রাখা হয়েছে",
+        "নীতিগত কঠোরতা আগামী প্রান্তিক পর্যন্ত অব্যাহত থাকবে"
+      ],
+      "source_credit": "Bangladesh Bank",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "রেপো রেট বিশ্লেষণ।",
+      "hashtags": ["#RepoRate", "#Banking"]
+    }
+  },
+  {
+    "id": "case-08",
+    "group": "bilingual",
+    "title": "bKash / Nagad MFS — FB Feed",
+    "adapterId": "fb_feed_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BILINGUAL",
+      "category": "Fintech",
+      "kicker": "ডিজিটাল লেনদেন",
+      "headline": "bKash / Nagad সহ মোবাইল ব্যাংকিংয়ে দৈনিক লেনদেন রেকর্ড ছাড়াল",
+      "highlight_token": "MFS রেকর্ড",
+      "executive_bullets": ["মার্চেন্ট পেমেন্টে উল্লেখযোগ্য প্রবৃদ্ধি", "ইন্টারঅপারেবল লেনদেন বাড়ছে"],
+      "source_credit": "Bangladesh Bank",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "MFS লেনদেন প্রতিবেদন।",
+      "hashtags": ["#Fintech", "#MFS"]
+    }
+  },
+  {
+    "id": "case-09",
+    "group": "bilingual",
+    "title": "USD ৳122.50 FX — X Split-Pane",
+    "adapterId": "x_split_pane_16_9_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BILINGUAL",
+      "category": "FX Market",
+      "kicker": "বিনিময় হার",
+      "headline": "আন্তঃব্যাংক বাজারে USD ৳১২২.৫০ দরে স্থিতিশীল রয়েছে ডলারের বিনিময় হার",
+      "highlight_token": "৳১২২.৫০",
+      "executive_bullets": [
+        "বৈদেশিক মুদ্রার রিজার্ভ চাপ কিছুটা কমেছে",
+        "আমদানি এলসি নিষ্পত্তি স্বাভাবিক গতিতে চলছে"
+      ],
+      "source_credit": "The Business Standard",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "USD/BDT বাজার আপডেট।",
+      "hashtags": ["#FX", "#BDT"]
+    }
+  },
+  {
+    "id": "case-10",
+    "group": "bilingual",
+    "title": "AI & SaaS 100Cr — Telegram AAA",
+    "adapterId": "telegram_card_16_9_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BILINGUAL",
+      "category": "Tech & Startups",
+      "kicker": "প্রযুক্তি বিনিয়োগ",
+      "headline": "দেশের AI ও SaaS খাতে ১০০ কোটি টাকা বিনিয়োগের নতুন তহবিল ঘোষণা",
+      "highlight_token": "১০০ কোটি",
+      "executive_bullets": [
+        "প্রাথমিক পর্যায়ের স্টার্টআপগুলো অগ্রাধিকার পাবে",
+        "রপ্তানিমুখী সফটওয়্যার পণ্যে বিশেষ প্রণোদনা"
+      ],
+      "source_credit": "Dhaka Tribune",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "স্টার্টআপ তহবিল আপডেট।",
+      "hashtags": ["#AI", "#SaaS"]
+    }
+  },
+  {
+    "id": "case-11",
+    "group": "density",
+    "title": "3-Word Breaking Alert — FB 1:1",
+    "adapterId": "fb_breaking_1_1_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BN",
+      "category": "Breaking",
+      "kicker": "ব্রেকিং",
+      "headline": "স্বর্ণের দাম কমল",
+      "highlight_token": "নতুন দর",
+      "executive_bullets": ["নতুন দর কার্যকর আজ রাত থেকেই"],
+      "source_credit": "BAJUS",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "স্বর্ণের নতুন দাম।",
+      "hashtags": ["#Gold", "#Breaking"]
+    }
+  },
+  {
+    "id": "case-12",
+    "group": "density",
+    "title": "3-Word Alert — Telegram 16:9",
+    "adapterId": "telegram_card_16_9_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BN",
+      "category": "Markets",
+      "kicker": "বাজার",
+      "headline": "ডিএসই সূচক ঊর্ধ্বমুখী",
+      "highlight_token": "+৮৪ পয়েন্ট",
+      "executive_bullets": ["ব্যাংক ও ফার্মা খাতে লেনদেন বৃদ্ধি"],
+      "source_credit": "DSE",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "পুঁজিবাজার আপডেট।",
+      "hashtags": ["#DSE", "#Stocks"]
+    }
+  },
+  {
+    "id": "case-13",
+    "group": "density",
+    "title": "3-Word Alert — Stories 9:16",
+    "adapterId": "story_vertical_9_16_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BN",
+      "category": "Energy",
+      "kicker": "জ্বালানি",
+      "headline": "গ্যাস সরবরাহ স্বাভাবিক",
+      "highlight_token": "আপডেট",
+      "executive_bullets": ["শিল্পাঞ্চলে চাপ ফিরে এসেছে বলে জানিয়েছে কর্তৃপক্ষ"],
+      "source_credit": "Petrobangla",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "জ্বালানি আপডেট।",
+      "hashtags": ["#Energy"]
+    }
+  },
+  {
+    "id": "case-14",
+    "group": "density",
+    "title": "Dense 3-Bullet Executive Briefing (BN) — LI",
+    "adapterId": "li_editorial_paper_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "BN",
+      "category": "Policy Brief",
+      "kicker": "নির্বাহী ব্রিফ",
+      "headline": "রপ্তানি বহুমুখীকরণ ও শিল্পায়নে নতুন অর্থনৈতিক করিডোর পরিকল্পনার গুরুত্বপূর্ণ প্রভাব",
+      "highlight_token": "১৮% লক্ষ্য",
+      "executive_bullets": [
+        "তৈরি পোশাকের বাইরে চামড়া, ফার্মা ও আইসিটি রপ্তানি বাড়াতে নতুন শুল্ক ছাড়ের প্রস্তাব",
+        "বন্দর ও রেল যোগাযোগ আধুনিকায়নের মাধ্যমে লিড টাইম ২৫ শতাংশ কমানোর উদ্যোগ",
+        "বিদেশি সরাসরি বিনিয়োগ আকর্ষণে ওয়ান-স্টপ সার্ভিস ডিজিটাইজেশন দ্রুত বাস্তবায়ন"
+      ],
+      "source_credit": "BIDA",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "সাপ্তাহিক নির্বাহী প্রতিবেদন।",
+      "hashtags": ["#Export", "#Policy"]
+    }
+  },
+  {
+    "id": "case-15",
+    "group": "density",
+    "title": "Dense 3-Bullet Executive Briefing (EN) — LI",
+    "adapterId": "li_editorial_paper_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "none",
+    "editorial": {
+      "language": "EN",
+      "category": "Capital Markets",
+      "kicker": "Executive Brief",
+      "headline": "Domestic bond market liquidity deepens as institutional yield curves steepen",
+      "highlight_token": "+142 bps",
+      "executive_bullets": [
+        "Long-tenor treasury auctions drew oversubscription from pension and insurance desks.",
+        "Corporate sukuk issuance pipelines expanded across telecom and energy issuers.",
+        "Secondary trading settlement cycles compressed toward T+1 operational standards."
+      ],
+      "source_credit": "Bangladesh Securities Commission",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "Weekly capital markets briefing.",
+      "hashtags": ["#Bonds", "#Markets"]
+    }
+  },
+  {
+    "id": "case-16",
+    "group": "sponsor",
+    "title": "Wide Horizontal SVG Sponsor — IG Magazine",
+    "adapterId": "ig_magazine_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "wide_dark",
+    "lockupLabel": "PRESENTED BY",
+    "editorial": {
+      "language": "BN",
+      "category": "Fintech",
+      "kicker": "ডিজিটাল অর্থনীতি",
+      "headline": "ক্যাশলেস লেনদেনে দেশের ক্ষুদ্র ব্যবসায়ীদের অংশগ্রহণ দ্বিগুণ হয়েছে",
+      "highlight_token": "২× বৃদ্ধি",
+      "executive_bullets": ["QR পেমেন্ট ব্যবহারে খরচ ও সময় কমেছে"],
+      "source_credit": "The Business Standard",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "ডিজিটাল পেমেন্ট।",
+      "hashtags": ["#Cashless"]
+    }
+  },
+  {
+    "id": "case-17",
+    "group": "sponsor",
+    "title": "Tall Square SVG Sponsor — FB Feed",
+    "adapterId": "fb_feed_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "square_dark",
+    "lockupLabel": "সহযোগিতায় · পার্টনার",
+    "editorial": {
+      "language": "BN",
+      "category": "Telecom",
+      "kicker": "টেলিকম",
+      "headline": "গ্রামীণ এলাকায় দ্রুতগতির নেটওয়ার্ক সম্প্রসারণে নতুন বিনিয়োগ পরিকল্পনা",
+      "highlight_token": "৪G+ কভারেজ",
+      "executive_bullets": ["নতুন টাওয়ার স্থাপনের ফলে সেবার মান উন্নত হবে"],
+      "source_credit": "BTRC",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "নেটওয়ার্ক আপডেট।",
+      "hashtags": ["#Telecom"]
+    }
+  },
+  {
+    "id": "case-18",
+    "group": "sponsor",
+    "title": "Long Bilingual Lockup — X Split-Pane",
+    "adapterId": "x_split_pane_16_9_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "wide_dark",
+    "lockupLabel": "সহযোগিতায় · পার্টনার",
+    "editorial": {
+      "language": "BILINGUAL",
+      "category": "Commerce",
+      "kicker": "ই-কমার্স",
+      "headline": "উৎসব মৌসুমে অনলাইন রিটেইল ও লজিস্টিকস খাতে ৩৪% প্রবৃদ্ধি",
+      "highlight_token": "+৩৪%",
+      "executive_bullets": ["ডেলিভারি নেটওয়ার্ক সম্প্রসারণে নতুন কর্মসংস্থান"],
+      "source_credit": "e-CAB",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "ই-কমার্স প্রবৃদ্ধি।",
+      "hashtags": ["#Ecommerce"]
+    }
+  },
+  {
+    "id": "case-19",
+    "group": "sponsor",
+    "title": "Floating Pill Sponsor — Stories 9:16",
+    "adapterId": "story_vertical_9_16_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "square_dark",
+    "lockupLabel": "সহযোগিতায় · পার্টনার",
+    "editorial": {
+      "language": "BN",
+      "category": "Startups",
+      "kicker": "স্টার্টআপ",
+      "headline": "ঢাকা ও চট্টগ্রামে প্রযুক্তি খাতে নতুন কর্মসংস্থানের সুযোগ সৃষ্টি",
+      "highlight_token": "১২ হাজার পদ",
+      "executive_bullets": ["তরুণ প্রকৌশলীদের চাহিদা বেড়েছে"],
+      "source_credit": "BASIS",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "টেক ক্যারিয়ার।",
+      "hashtags": ["#Tech"]
+    }
+  },
+  {
+    "id": "case-20",
+    "group": "sponsor",
+    "title": "Light Paper Sponsor SVG — LinkedIn",
+    "adapterId": "li_editorial_paper_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "light_paper",
+    "lockupLabel": "MARKET BRIEF POWERED BY",
+    "editorial": {
+      "language": "BILINGUAL",
+      "category": "Banking",
+      "kicker": "ব্যাংকিং ব্রিফ",
+      "headline": "Corporate trade finance digitization reduces LC processing cycles across Dhaka desks",
+      "highlight_token": "-40% Time",
+      "executive_bullets": [
+        "Paperless customs documentation lowered operational reconciliation delays.",
+        "SME exporters gained faster working-capital turnaround ahead of peak shipments.",
+        "Multi-bank API gateways streamlined treasury reporting for CFO teams."
+      ],
+      "source_credit": "Financial Express",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "ট্রেড ফাইন্যান্স ডিজিটাইজেশন।",
+      "hashtags": ["#TradeFinance", "#Banking"]
+    }
+  },
+  {
+    "id": "case-21",
+    "group": "tragedy",
+    "title": "Tragedy Mode (Ad Blocked) — FB Feed",
+    "adapterId": "fb_feed_4_5_v2",
+    "sponsorSafe": false,
+    "hasPhoto": true,
+    "adMode": "blocked",
+    "editorial": {
+      "language": "BN",
+      "category": "National",
+      "kicker": "জরুরি সংবাদ",
+      "headline": "ভয়াবহ অগ্নিকাণ্ডে ব্যাপক ক্ষয়ক্ষতি, উদ্ধারকাজ অব্যাহত রয়েছে",
+      "highlight_token": "উদ্ধারকাজ চলছে",
+      "executive_bullets": ["ফায়ার সার্ভিসের একাধিক ইউনিট ঘটনাস্থলে কাজ করছে"],
+      "source_credit": "Fire Service",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "উদ্ধারকাজ সম্পর্কিত সর্বশেষ তথ্য।",
+      "hashtags": ["#Dhaka", "#Alert"]
+    }
+  },
+  {
+    "id": "case-22",
+    "group": "tragedy",
+    "title": "Tragedy Mode (Ad Blocked) — IG Magazine",
+    "adapterId": "ig_magazine_4_5_v2",
+    "sponsorSafe": false,
+    "hasPhoto": true,
+    "adMode": "blocked",
+    "editorial": {
+      "language": "BN",
+      "category": "National",
+      "kicker": "দুর্ঘটনা",
+      "headline": "মহাসড়কে ভয়াবহ সড়ক দুর্ঘটনা, আহতদের হাসপাতালে নেওয়া হয়েছে",
+      "highlight_token": "জরুরি তথ্য",
+      "executive_bullets": ["প্রশাসন তদন্ত কমিটি গঠন করেছে"],
+      "source_credit": "Somoy News",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "দুর্ঘটনার সর্বশেষ আপডেট।",
+      "hashtags": ["#Bangladesh", "#News"]
+    }
+  },
+  {
+    "id": "case-23",
+    "group": "tragedy",
+    "title": "Tragedy Mode (Ad Blocked) — Stories 9:16",
+    "adapterId": "story_vertical_9_16_v2",
+    "sponsorSafe": false,
+    "hasPhoto": true,
+    "adMode": "blocked",
+    "editorial": {
+      "language": "BN",
+      "category": "Weather",
+      "kicker": "দুর্যোগ সতর্কতা",
+      "headline": "বন্যা পরিস্থিতি অবনতি, উপকূলীয় এলাকায় জরুরি আশ্রয়কেন্দ্র খোলা হয়েছে",
+      "highlight_token": "সতর্কতা",
+      "executive_bullets": ["উদ্ধার ও ত্রাণ কার্যক্রম জোরদার করা হয়েছে"],
+      "source_credit": "BMD",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "আবহাওয়া সতর্কবার্তা।",
+      "hashtags": ["#Weather", "#Alert"]
+    }
+  },
+  {
+    "id": "case-24",
+    "group": "special",
+    "title": "Pure Typographic Fallback (No Photo) — IG",
+    "adapterId": "ig_magazine_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": false,
+    "adMode": "none",
+    "editorial": {
+      "language": "BN",
+      "category": "Data Brief",
+      "kicker": "ডেটা ব্রিফ",
+      "headline": "রপ্তানি ও প্রবাসী আয়ের সমন্বিত প্রবৃদ্ধিতে বৈদেশিক মুদ্রার রিজার্ভ বেড়েছে",
+      "highlight_token": "২২.৪ বিলিয়ন",
+      "executive_bullets": [
+        "গত তিন মাসে প্রবাসী আয়ে শক্তিশালী ঊর্ধ্বমুখী প্রবণতা বজায় রয়েছে",
+        "তৈরি পোশাক খাতের পাশাপাশি কৃষি ও প্রযুক্তি রপ্তানিও বেড়েছে"
+      ],
+      "source_credit": "Bangladesh Bank",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "caption_text": "বৈদেশিক মুদ্রার রিজার্ভ তথ্য।",
+      "hashtags": ["#Reserves", "#Data"]
+    }
+  },
+  {
+    "id": "case-25",
+    "group": "special",
+    "title": "5-Slide IG Carousel + PR Outro Slide",
+    "adapterId": "ig_carousel_4_5_v2",
+    "sponsorSafe": true,
+    "hasPhoto": true,
+    "adMode": "carousel_outro",
+    "lockupLabel": "PRESENTED BY",
+    "editorial": {
+      "language": "BN",
+      "category": "Economy",
+      "kicker": "ক্যারোসেল",
+      "headline": "২০২৬ সালের অর্থনীতি ও ব্যাংকিং খাতের ৫টি গুরুত্বপূর্ণ পরিবর্তন",
+      "highlight_token": "৫টি দিক",
+      "executive_bullets": [
+        "নীতি সুদহার সমন্বয়ে মূল্যস্ফীতির চাপ কিছুটা কমেছে",
+        "রপ্তানি ও প্রবাসী আয়ে ধারাবাহিক প্রবৃদ্ধি",
+        "ডিজিটাল পেমেন্ট অবকাঠামো দ্রুত সম্প্রসারিত হচ্ছে"
+      ],
+      "source_credit": "Business Pulse Research",
+      "published_timestamp_bst": "2026-12-20T21:15:00+06:00",
+      "carousel_slides": [
+        {
+          "index": 1,
+          "title": "মূল্যস্ফীতি নিয়ন্ত্রণ",
+          "body": "সমন্বিত মুদ্রানীতির ফলে খাদ্যবহির্ভূত মূল্যস্ফীতি ধাপে ধাপে কমেছে।"
+        },
+        {
+          "index": 2,
+          "title": "রপ্তানি সূচক",
+          "body": "তৈরি পোশাক ও প্রযুক্তি খাতে নতুন বাজার যুক্ত হয়েছে।"
+        },
+        {
+          "index": 3,
+          "title": "ডিজিটাল লেনদেন",
+          "body": "মোবাইল ফাইন্যান্সিয়াল সার্ভিস ও QR পেমেন্টে রেকর্ড প্রবৃদ্ধি।"
+        }
+      ],
+      "caption_text": "সম্পূর্ণ বিশ্লেষণের জন্য সবকটি স্লাইড দেখুন।",
+      "hashtags": ["#Economy", "#Carousel"]
+    }
+  }
+]

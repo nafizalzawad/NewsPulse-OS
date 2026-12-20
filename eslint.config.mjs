@@ -19,7 +19,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
-    files: ["**/scripts/**/*.mjs"],
+    files: ["**/scripts/**/*.mjs", "**/tests/**/*.mjs"],
     languageOptions: {
       globals: {
         Buffer: "readonly",
@@ -28,6 +28,7 @@ export default tseslint.config(
         performance: "readonly",
         process: "readonly",
         setTimeout: "readonly",
+        URL: "readonly",
       },
     },
   },

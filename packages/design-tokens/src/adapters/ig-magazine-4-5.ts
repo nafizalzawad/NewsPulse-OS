@@ -182,6 +182,7 @@ const IG_MAGAZINE_CSS = `
     letter-spacing: 0;
     color: #F8FAFC;
     word-break: break-word;
+    padding-bottom: 6px;
   }
   .ig-headline[data-lang="EN"] {
     font-family: var(--font-en-serif);

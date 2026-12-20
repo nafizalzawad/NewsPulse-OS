@@ -313,6 +313,7 @@ function buildLiCss(accentTextHex: string): string {
     font-weight: 700;
     line-height: 1.24;
     letter-spacing: 0;
+    padding-bottom: 6px;
   }
 
   /* Stat callout + framed inset visual row */
