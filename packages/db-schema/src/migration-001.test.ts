@@ -12,8 +12,8 @@ describe("Migration 0001 static contract", () => {
   const sql = fs.readFileSync(MIGRATION_PATH, "utf8");
   const config = fs.readFileSync(CONFIG_PATH, "utf8");
 
-  it("configures PostgreSQL 16 in supabase/config.toml", () => {
-    expect(config).toMatch(/major_version\s*=\s*16/);
+  it("configures PostgreSQL 17 in supabase/config.toml (required by Supabase CLI v3)", () => {
+    expect(config).toMatch(/major_version\s*=\s*17/);
   });
 
   it("enables all 4 required extensions", () => {

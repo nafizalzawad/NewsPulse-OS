@@ -17,5 +17,8 @@
     "test": "vitest run",
     "db:migrate": "supabase migration up --local",
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  },
+  "devDependencies": {
+    "supabase": "3.7.0"
   }
 }

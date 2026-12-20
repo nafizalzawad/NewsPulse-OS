@@ -29,6 +29,10 @@ __pycache__/
 # Ephemeral Antigravity hook loop state
 .agents/.hook-state.json
 
+# Ephemeral Supabase CLI local state & secrets
+**/supabase/.temp/
+**/supabase/.branches/
+
 # Logs
 *.log
 npm-debug.log*

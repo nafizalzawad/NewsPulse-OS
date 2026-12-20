@@ -33,6 +33,7 @@ ANALYZE public.story_clusters;
 SET LOCAL enable_seqscan = off;
 SET LOCAL hnsw.ef_search = 64;
 
+-- 1) Prove RPC execution latency (< 50ms target)
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT *
 FROM public.match_story_cluster(
@@ -41,5 +42,29 @@ FROM public.match_story_cluster(
   0.95,
   36
 );
+
+-- 2) Prove inner ANN query directly uses HNSW index scan (not Seq Scan)
+--    Postgres does not expand SET search_path SQL functions in EXPLAIN Function Scan.
+EXPLAIN (ANALYZE, BUFFERS)
+WITH ann_candidates AS (
+  SELECT
+    sc.id,
+    sc.org_id,
+    sc.status,
+    sc.last_updated_at,
+    (sc.centroid_embedding <=> (SELECT array_agg(0.5::real)::vector(768) FROM generate_series(1, 768)))::FLOAT AS distance
+  FROM public.story_clusters AS sc
+  WHERE sc.centroid_embedding IS NOT NULL
+  ORDER BY sc.centroid_embedding <=> (SELECT array_agg(0.5::real)::vector(768) FROM generate_series(1, 768)) ASC
+  LIMIT 20
+)
+SELECT c.id, c.distance
+FROM ann_candidates AS c
+WHERE c.org_id = (SELECT id FROM public.organizations WHERE slug = 'hnsw-verify-tmp')
+  AND c.status IN ('NEW', 'MERGED')
+  AND c.last_updated_at >= (now() - make_interval(hours => 36))
+  AND c.distance <= 0.95
+ORDER BY c.distance ASC
+LIMIT 1;
 
 ROLLBACK;
