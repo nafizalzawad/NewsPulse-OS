@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   typedRoutes: false,
-  transpilePackages: ["@newspulse/shared-contracts"],
+  transpilePackages: ["@newspulse/shared-contracts", "@newspulse/design-tokens"],
   images: {
     remotePatterns: [
       {
