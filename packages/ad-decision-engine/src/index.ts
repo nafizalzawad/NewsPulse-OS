@@ -7,9 +7,12 @@ export * from "./types.js";
 export * from "./tragedy-gate.js";
 export * from "./eligibility-filter.js";
 export * from "./competitor-firewall.js";
+export * from "./sov-rotator.js";
+export * from "./db-ad-resolver.js";
 
 import { applyCompetitorFirewall } from "./competitor-firewall.js";
 import { filterEligibleFlights } from "./eligibility-filter.js";
+import { selectWinningFlightBySoV } from "./sov-rotator.js";
 import { evaluateTragedyGate } from "./tragedy-gate.js";
 import type {
   AdCreativeKitSpec,
@@ -96,11 +99,11 @@ export function evaluateAdDecision(input: AdDecisionEngineInput): AdEngineDecisi
     };
   }
 
-  // Minimal pass-through after Step 4 so Step 2–4 frozen tests verify active eligibility.
-  // Steps 5 (Priority + SoV rotation) and 6 (luminance SVG + hot-re-render) land in P24.
-  const winner = firewall.eligibleFlights[0];
+  // Step 5 — Priority Tier & 7-Day Rolling Deficit SoV Rotation
+  const rotation = selectWinningFlightBySoV(firewall.eligibleFlights);
+  const winner = rotation.winner;
   if (!winner) {
-    throw new Error("Unreachable: firewall.eligibleFlights checked non-empty");
+    throw new Error("Unreachable: rotation.winner null after non-empty firewall result");
   }
   return {
     active: true,
@@ -121,12 +124,12 @@ export function evaluateAdDecision(input: AdDecisionEngineInput): AdEngineDecisi
     max_logo_height_px: winner.creative_kit.max_logo_height_px,
     clearspace_px: winner.creative_kit.clearspace_px,
     decision_trace: {
-      step_reached: 4,
+      step_reached: 5,
       eligible_after_step2: eligibleAfterStep2Ids,
       eligible_after_step3: eligibleAfterStep3Ids,
       collided_flight_ids: collidedFlightIds,
-      winning_priority_tier: winner.priority_tier,
-      sov_scores: [],
+      winning_priority_tier: rotation.winningPriorityTier,
+      sov_scores: rotation.sovScores,
       reason_codes: [
         ...filtered.diagnostics.map((d) => `${d.flight_id}:${d.reason}`),
         ...firewall.blockedFlights.map(
