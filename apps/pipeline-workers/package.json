@@ -11,11 +11,18 @@
     }
   },
   "dependencies": {
+    "@mozilla/readability": "^0.5.0",
     "@newspulse/shared-contracts": "workspace:*",
     "bullmq": "^5.41.0",
+    "cheerio": "^1.0.0",
     "ioredis": "^5.6.0",
+    "jsdom": "^25.0.1",
     "pino": "^9.6.0",
+    "rss-parser": "^3.13.0",
     "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7"
   },
   "scripts": {
     "build": "tsc",
