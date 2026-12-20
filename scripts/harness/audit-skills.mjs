@@ -4,10 +4,14 @@ import path from "node:path";
 const REPO_ROOT = process.cwd();
 const SKILLS_DIR = path.join(REPO_ROOT, ".agents", "skills");
 const MAX_TOTAL_SKILLS = 18;
-const RESERVED_CUSTOM_SKILLS = 3;
-const MAX_INSTALLED_BEFORE_CUSTOM = MAX_TOTAL_SKILLS - RESERVED_CUSTOM_SKILLS;
+const RESERVED_CUSTOM_SKILLS = 0;
 const MAX_METADATA_TOKENS = 3500;
 const CHARS_PER_TOKEN = 4;
+const REQUIRED_CUSTOM_SKILLS = [
+  "newspulse-design-system-lock",
+  "newspulse-bangla-harfbuzz-renderer",
+  "newspulse-dynamic-pr-adops",
+];
 
 /**
  * Extract the raw YAML frontmatter block between leading `---` delimiters.
@@ -202,6 +206,12 @@ function main() {
     );
   }
 
+  for (const required of REQUIRED_CUSTOM_SKILLS) {
+    if (!seenNames.has(required)) {
+      failures.push(`Missing required proprietary skill "${required}"`);
+    }
+  }
+
   const table = renderTable(
     ["Skill", "Path", "Meta Chars", "FM Chars", "Est. Tokens", "Status"],
     rows,
@@ -209,7 +219,7 @@ function main() {
 
   process.stdout.write(`${table}\n\n`);
   process.stdout.write(
-    `Installed skills: ${totalCount} / ${MAX_INSTALLED_BEFORE_CUSTOM} pre-custom (${totalWithCustom} / ${MAX_TOTAL_SKILLS} incl. ${RESERVED_CUSTOM_SKILLS} reserved custom slots)\n`,
+    `Installed skills: ${totalCount} / ${MAX_TOTAL_SKILLS} max (incl. ${REQUIRED_CUSTOM_SKILLS.length} proprietary NewsPulse skills)\n`,
   );
   process.stdout.write(
     `Startup metadata (name+description): ${totalMetadataChars} chars (~${estTotalTokens} tokens, limit < ${MAX_METADATA_TOKENS})\n`,

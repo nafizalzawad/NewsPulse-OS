@@ -141,12 +141,15 @@ pnpm turbo build --filter=@newspulse/render-service...
 
 Installed strictly via targeted allowlists (no `--all`). Lockfile: [`skills-lock.json`](skills-lock.json).
 
-- **14 / 15** pre-custom skills installed (**17 / 18** including 3 reserved custom skill slots)
-- Startup metadata (`name` + `description`): **5,069 chars (~1,268 tokens, limit < 3,500)**
+- **17 / 18** skills installed (14 allowlisted external + 3 proprietary NewsPulse OS v2.0 skills)
+- Startup metadata (`name` + `description`): **6,261 chars (~1,566 tokens, limit < 3,500)**
 - Audit anytime with: `node scripts/harness/audit-skills.mjs`
 
 | Skill                                                                                 | Source                                      |
 | ------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `newspulse-design-system-lock`                                                        | Proprietary (NewsPulse OS v2.0)             |
+| `newspulse-bangla-harfbuzz-renderer`                                                  | Proprietary (NewsPulse OS v2.0)             |
+| `newspulse-dynamic-pr-adops`                                                          | Proprietary (NewsPulse OS v2.0)             |
 | `ui-ux-pro-max`                                                                       | `nextlevelbuilder/ui-ux-pro-max-skill`      |
 | `frontend-design`                                                                     | `anthropics/skills`                         |
 | `vercel-react-best-practices`, `web-design-guidelines`, `vercel-composition-patterns` | `vercel-labs/agent-skills`                  |
@@ -174,5 +177,6 @@ Installed strictly via targeted allowlists (no `--all`). Lockfile: [`skills-lock
 
 | Date       | Milestone                    | Summary                                                                                                                                                            |
 | ---------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-20 | v0.3.0 — Proprietary Skills  | Added `newspulse-design-system-lock`, `newspulse-bangla-harfbuzz-renderer`, and `newspulse-dynamic-pr-adops`; updated `audit-skills.mjs` (17/18, ~1,566 tokens).   |
 | 2026-12-20 | v0.2.0 — Antigravity Skills  | Installed 14 allowlisted skills into `.agents/skills/`, added `skills-lock.json` and `scripts/harness/audit-skills.mjs` (~1,268 startup tokens, 14/15 pre-custom). |
 | 2026-12-20 | v0.1.0 — Monorepo Foundation | Initialized `pnpm` + Turborepo monorepo, exact v2.0 directory skeleton, strict TS/ESLint/Prettier/Vitest configs, `.env.example`, and `main` branch.               |
