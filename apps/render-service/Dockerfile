@@ -12,11 +12,17 @@ WORKDIR /build
 RUN npm install -g pnpm@12.16.1
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/shared-contracts/package.json packages/shared-contracts/tsconfig.json ./packages/shared-contracts/
+COPY packages/shared-contracts/src ./packages/shared-contracts/src
+COPY packages/design-tokens/package.json packages/design-tokens/tsconfig.json ./packages/design-tokens/
+COPY packages/design-tokens/src ./packages/design-tokens/src
 COPY apps/render-service/package.json apps/render-service/tsconfig.json ./apps/render-service/
 COPY apps/render-service/src ./apps/render-service/src
 
 RUN pnpm install --filter @newspulse/render-service... --frozen-lockfile
-RUN pnpm --filter @newspulse/render-service build
+RUN pnpm --filter @newspulse/shared-contracts build \
+    && pnpm --filter @newspulse/design-tokens build \
+    && pnpm --filter @newspulse/render-service build
 
 # ---- Stage 2: Production Playwright Chromium + HarfBuzz/Pango runtime ----
 FROM mcr.microsoft.com/playwright:v1.50.0-noble AS runtime
@@ -45,11 +51,18 @@ RUN fc-cache -f -v \
     && fc-list :lang=bn | grep -qi "Noto Sans Bengali" \
     && fc-list :lang=bn | grep -qi "Anek Bangla"
 
-# Preserve monorepo relative layout so pnpm symlinks resolve cleanly.
+# Preserve monorepo relative layout so pnpm workspace symlinks resolve cleanly.
 WORKDIR /app
-RUN mkdir -p /app/apps/render-service && chown -R pwuser:pwuser /app
+RUN mkdir -p /app/apps/render-service /app/packages/shared-contracts /app/packages/design-tokens /tmp/newspulse-renders \
+    && chown -R pwuser:pwuser /app /tmp/newspulse-renders
 
 COPY --from=builder --chown=pwuser:pwuser /build/node_modules ./node_modules
+COPY --from=builder --chown=pwuser:pwuser /build/packages/shared-contracts/package.json ./packages/shared-contracts/package.json
+COPY --from=builder --chown=pwuser:pwuser /build/packages/shared-contracts/dist ./packages/shared-contracts/dist
+COPY --from=builder --chown=pwuser:pwuser /build/packages/shared-contracts/node_modules ./packages/shared-contracts/node_modules
+COPY --from=builder --chown=pwuser:pwuser /build/packages/design-tokens/package.json ./packages/design-tokens/package.json
+COPY --from=builder --chown=pwuser:pwuser /build/packages/design-tokens/dist ./packages/design-tokens/dist
+COPY --from=builder --chown=pwuser:pwuser /build/packages/design-tokens/node_modules ./packages/design-tokens/node_modules
 COPY --from=builder --chown=pwuser:pwuser /build/apps/render-service/package.json ./apps/render-service/package.json
 COPY --from=builder --chown=pwuser:pwuser /build/apps/render-service/dist ./apps/render-service/dist
 COPY --from=builder --chown=pwuser:pwuser /build/apps/render-service/node_modules ./apps/render-service/node_modules
