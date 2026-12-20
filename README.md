@@ -124,6 +124,9 @@ pnpm lint:root
 # Audit installed agent skills (YAML frontmatter, count <= 18, metadata < 3,500 tokens)
 node scripts/harness/audit-skills.mjs
 
+# Audit progressive rules (AGENTS.md <= 110 target / <= 120 hard cap, scoped YAML frontmatter)
+node scripts/harness/audit-rules.mjs
+
 # Remove build artifacts across all workspaces
 pnpm clean
 ```
@@ -175,6 +178,19 @@ Workspace MCP servers are declared in [`.agents/mcp_config.json`](.agents/mcp_co
 
 ---
 
+## Progressive Rules Architecture
+
+- [`AGENTS.md`](AGENTS.md) — concise `always_on` constitution (**61 lines**, target `<= 110` / hard cap `<= 120`) with monorepo map, core commands, Top 8 Non-Negotiable Architectural Laws, and PR Definition of Done.
+- Scoped `.agents/rules/*.md` (`trigger: model_decision`):
+  - [`01-postgres-rls-pgvector.md`](.agents/rules/01-postgres-rls-pgvector.md)
+  - [`02-bangla-render-engine.md`](.agents/rules/02-bangla-render-engine.md)
+  - [`03-pr-adops-determinism.md`](.agents/rules/03-pr-adops-determinism.md)
+  - [`04-ai-pipeline-safety.md`](.agents/rules/04-ai-pipeline-safety.md)
+  - [`05-nextjs-control-plane.md`](.agents/rules/05-nextjs-control-plane.md)
+- Validate anytime with: `node scripts/harness/audit-rules.mjs`
+
+---
+
 ## Git Workflow
 
 - Default branch: `main`
@@ -188,6 +204,7 @@ Workspace MCP servers are declared in [`.agents/mcp_config.json`](.agents/mcp_co
 
 | Date       | Milestone                    | Summary                                                                                                                                                            |
 | ---------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-20 | v0.5.0 — Progressive Rules   | Added root `AGENTS.md` (61 lines), 5 scoped `model_decision` rules in `.agents/rules/`, and `scripts/harness/audit-rules.mjs`.                                     |
 | 2026-12-20 | v0.4.0 — MCP Config & Policy | Added `.agents/mcp_config.json` (`supabase`, `github`, `playwright`, `context7` with zero hardcoded secrets) and `docs/MCP_SETUP_CHECKLIST.md`.                    |
 | 2026-12-20 | v0.3.0 — Proprietary Skills  | Added `newspulse-design-system-lock`, `newspulse-bangla-harfbuzz-renderer`, and `newspulse-dynamic-pr-adops`; updated `audit-skills.mjs` (17/18, ~1,566 tokens).   |
 | 2026-12-20 | v0.2.0 — Antigravity Skills  | Installed 14 allowlisted skills into `.agents/skills/`, added `skills-lock.json` and `scripts/harness/audit-skills.mjs` (~1,268 startup tokens, 14/15 pre-custom). |
