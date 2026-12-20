@@ -221,7 +221,11 @@ importers:
 
   apps/web-dashboard: {}
 
-  packages/ad-decision-engine: {}
+  packages/ad-decision-engine:
+    dependencies:
+      '@newspulse/design-tokens':
+        specifier: workspace:*
+        version: link:../design-tokens
 
   packages/db-schema:
     devDependencies:

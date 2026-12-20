@@ -10,6 +10,9 @@
       "import": "./dist/index.js"
     }
   },
+  "dependencies": {
+    "@newspulse/design-tokens": "workspace:*"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",

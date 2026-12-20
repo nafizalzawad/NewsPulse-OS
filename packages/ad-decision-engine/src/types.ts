@@ -66,6 +66,7 @@ export interface AdAdvertiser {
 export interface AdCreativeKitSpec {
   id: string;
   advertiser_id: string;
+  version?: number;
   logo_on_dark_svg_url: string;
   logo_on_light_svg_url: string;
   logo_mono_svg_url: string;
@@ -75,6 +76,7 @@ export interface AdCreativeKitSpec {
   lockup_label_bn: string;
   clearspace_px: number;
   max_logo_height_px: number;
+  outro_slide_asset_url?: string;
 }
 
 export interface AdFlightCandidate {
@@ -159,17 +161,39 @@ export type AdEngineDecision =
 export interface PendingDraftSnapshot {
   draft_id: string;
   previous_flight_id: string | null;
+  previous_advertiser_id?: string | null;
+  previous_creative_kit_id?: string | null;
+  previous_creative_kit_version?: number | null;
   input: AdDecisionEngineInput;
 }
 
-export interface ChangedFlightEvent {
-  flight_id: string;
-  change_type: "ACTIVATED" | "PAUSED" | "EXHAUSTED" | "SWAPPED";
-}
+export type ChangedFlightEvent =
+  | {
+      flight_id: string;
+      change_type: "ACTIVATED" | "PAUSED" | "EXHAUSTED" | "SWAPPED";
+    }
+  | {
+      change_type: "FLIGHT_ACTIVATED" | "FLIGHT_PAUSED";
+      flight_id: string;
+    }
+  | {
+      change_type: "EMERGENCY_SPONSOR_KILL";
+      advertiser_id: string;
+      flight_id?: string;
+    }
+  | {
+      change_type: "CREATIVE_KIT_UPDATED";
+      creative_kit_id: string;
+      creative_kit_version: number;
+    };
+
+export type AdFlightChangeEvent = ChangedFlightEvent;
 
 export interface AffectedPendingDraft {
   draft_id: string;
   previous_flight_id: string | null;
   next_flight_id: string | null;
   next_decision: AdEngineDecision;
+  queue_priority?: 1 | 5;
+  reason?: string;
 }
