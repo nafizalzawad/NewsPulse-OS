@@ -1,0 +1,14 @@
+{
+  "name": "@newspulse/web-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Placeholder workspace for the NewsPulse OS operator dashboard (Next.js 15/16).",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run --passWithNoTests",
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.next', { recursive: true, force: true }); })\""
+  }
+}

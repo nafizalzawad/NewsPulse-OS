@@ -1,0 +1,14 @@
+{
+  "name": "@newspulse/motion-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Placeholder workspace for the Phase 2 Remotion motion-graphics worker.",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run --passWithNoTests",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  }
+}

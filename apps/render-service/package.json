@@ -1,0 +1,15 @@
+{
+  "name": "@newspulse/render-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Placeholder workspace for the Playwright/HarfBuzz Bangla & card render service.",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run --passWithNoTests",
+    "test:visual": "node -e \"console.warn('[render-service] Visual regression suite not configured yet.')\"",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  }
+}

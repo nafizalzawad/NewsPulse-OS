@@ -1,0 +1,150 @@
+# NewsPulse OS
+
+Production monorepo for **NewsPulse OS v2.0** — built with strict TypeScript precision, deterministic Turborepo pipelines, and solo-operator ergonomics.
+
+- **Repository:** <https://github.com/nafizalzawad/NewsPulse-OS>
+- **Runtime Target:** Node.js `22` LTS (pinned in [`.nvmrc`](.nvmrc) and [`package.json`](package.json))
+- **Package Manager:** `pnpm` workspaces (`pnpm@12.16.1`)
+- **Build Orchestrator:** Turborepo ([`turbo.json`](turbo.json))
+
+> **Maintenance Rule:** Update this `README.md` (including the [Milestone Log](#milestone-log)) after every major milestone before pushing to `main`.
+
+---
+
+## Directory Architecture
+
+```text
+newspulse-os/
+├── .agents/
+│   ├── skills/              # Agent skill definitions
+│   ├── rules/               # Persistent engineering & safety rules
+│   └── hooks/               # Agent lifecycle hooks
+├── apps/
+│   ├── web-dashboard/       # @newspulse/web-dashboard (placeholder: Next.js 15/16)
+│   ├── render-service/      # @newspulse/render-service (placeholder: Playwright / HarfBuzz)
+│   ├── pipeline-workers/    # @newspulse/pipeline-workers (placeholder: BullMQ TS workers)
+│   └── motion-studio/       # @newspulse/motion-studio (placeholder: Phase 2 Remotion worker)
+├── packages/
+│   ├── design-tokens/       # @newspulse/design-tokens
+│   ├── ad-decision-engine/  # @newspulse/ad-decision-engine
+│   ├── db-schema/           # @newspulse/db-schema (hosts `db:migrate`)
+│   └── shared-contracts/    # @newspulse/shared-contracts
+├── scripts/
+│   └── harness/             # Automated verification & hook scripts
+├── .env.example             # Grouped service env template (zero real secrets)
+├── eslint.config.mjs        # Root ESLint flat config (strict, zero warnings)
+├── tsconfig.base.json       # Strict TS baseline + workspace path aliases
+├── turbo.json               # Deterministic Turborepo task pipeline
+└── vitest.workspace.ts      # Vitest workspace discovery across apps & packages
+```
+
+### TypeScript Precision Baseline
+
+All workspaces extend [`tsconfig.base.json`](tsconfig.base.json) with:
+
+- `strict: true`
+- `noUncheckedIndexedAccess: true`
+- `exactOptionalPropertyTypes: true`
+- `noImplicitReturns: true`
+- `noFallthroughCasesInSwitch: true`
+- `noUnusedLocals: true` / `noUnusedParameters: true`
+- `noPropertyAccessFromIndexSignature: true`
+- `verbatimModuleSyntax: true` / `isolatedModules: true`
+
+Path aliases map directly to workspace sources:
+
+- `@newspulse/shared-contracts`
+- `@newspulse/design-tokens`
+- `@newspulse/ad-decision-engine`
+- `@newspulse/db-schema`
+
+---
+
+## Prerequisites
+
+- **Node.js 22 LTS** (`nvm use` reads `.nvmrc`).
+  - Note: `package.json` specifies `"node": ">=22.0.0 <23.0.0"` to pin CI/Docker to 22 LTS without setting `engine-strict=true` locally.
+- **pnpm 12.16.1** (or Corepack enabled).
+- **Git 2.40+** (line endings enforced via [`.gitattributes`](.gitattributes)).
+
+---
+
+## Environment Setup
+
+1. Copy the template:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   _(Windows PowerShell: `Copy-Item .env.example .env`)_
+
+2. Populate required service credentials locally. **Never commit `.env`, `.env.*`, or `*.local` files** — `.gitignore` blocks all of them except `.env.example`.
+
+3. Generate a 256-bit `ENCRYPTION_MASTER_KEY` locally:
+
+   ```bash
+   node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
+   ```
+
+Grouped services in [`.env.example`](.env.example): Runtime, Supabase, Redis, Cloudflare R2, Firecrawl, LLM Providers, Meta Graph API, Telegram Bot, Encryption Master Key, and Daily Spend Caps.
+
+---
+
+## Solo-Operator Commands
+
+Run from the repository root:
+
+```bash
+# Install workspace dependencies deterministically
+pnpm install
+
+# Core quality gate (must pass with zero warnings before pushing)
+pnpm turbo typecheck lint
+
+# Build all workspaces in topological order
+pnpm build
+
+# Run unit tests across all workspaces
+pnpm test
+
+# Run visual regression suite (render-service)
+pnpm test:visual
+
+# Run database migrations (db-schema)
+pnpm db:migrate
+
+# Formatting check / autofix
+pnpm format:check
+pnpm format
+
+# Lint root config files explicitly
+pnpm lint:root
+
+# Remove build artifacts across all workspaces
+pnpm clean
+```
+
+### Targeted Workspace Execution
+
+```bash
+pnpm turbo typecheck --filter=@newspulse/shared-contracts
+pnpm turbo build --filter=@newspulse/render-service...
+```
+
+---
+
+## Git Workflow
+
+- Default branch: `main`
+- Keep commits small, conventional (`feat:`, `fix:`, `chore:`, `docs:`), and verified with `pnpm turbo typecheck lint`.
+- Never bypass `.gitignore` for `.env*` files.
+- Update this `README.md` after every major milestone.
+
+---
+
+## Milestone Log
+
+| Date       | Milestone                    | Summary                                                                                                                                              |
+| ---------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-20 | v0.1.0 — Monorepo Foundation | Initialized `pnpm` + Turborepo monorepo, exact v2.0 directory skeleton, strict TS/ESLint/Prettier/Vitest configs, `.env.example`, and `main` branch. |

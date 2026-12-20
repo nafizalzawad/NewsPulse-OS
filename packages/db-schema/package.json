@@ -1,0 +1,21 @@
+{
+  "name": "@newspulse/db-schema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Database schema definitions, migrations, and typed query helpers for NewsPulse OS.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run --passWithNoTests",
+    "db:migrate": "node -e \"console.warn('[db-schema] No migrations configured yet.')\"",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  }
+}
