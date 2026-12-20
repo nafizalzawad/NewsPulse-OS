@@ -234,6 +234,7 @@ function buildTelegramCss(tokens: BrandDesignTokens): string {
     letter-spacing: 0;
     color: ${TELEGRAM_HEADLINE_INK};
     word-break: break-word;
+    padding-bottom: 6px;
   }
   .tg-headline[data-lang="EN"] {
     font-family: var(--font-en-serif);

@@ -228,6 +228,7 @@ function buildXSplitCss(tokens: BrandDesignTokens, adActive: boolean): string {
     letter-spacing: 0;
     color: ${inkPrimary};
     word-break: break-word;
+    padding-bottom: 6px;
   }
   .x-headline[data-lang="EN"] {
     font-family: var(--font-en-serif);

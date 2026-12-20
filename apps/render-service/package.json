@@ -22,9 +22,9 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
-    "test": "vitest run",
+    "test": "vitest run src",
     "test:integration": "node scripts/verify-render-pool.mjs",
-    "test:visual": "node -e \"console.warn('[render-service] Visual regression suite not configured yet.')\"",
+    "test:visual": "vitest run tests/bangla-torture-suite.test.ts",
     "fonts:fetch": "node scripts/fetch-fonts.mjs",
     "start": "node dist/server.js",
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
