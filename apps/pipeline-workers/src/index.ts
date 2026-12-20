@@ -19,6 +19,7 @@ export * from "./lib/cost-circuit-breaker.js";
 export * from "./lib/embeddings.js";
 export * from "./lib/fact-extractor.js";
 export * from "./lib/numeric-guard.js";
+export * from "./lib/risk-gate.js";
 export * from "./prompts/editorial-rewriter.js";
 export * from "./prompts/fact-auditor.js";
 export * from "./queues/registry.js";
