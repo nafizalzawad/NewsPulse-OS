@@ -3,12 +3,26 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Placeholder workspace for BullMQ TypeScript ingestion, synthesis, and publishing workers.",
+  "description": "BullMQ TypeScript ingestion, clustering, synthesis, risk audit, rendering, and publishing workers.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@newspulse/shared-contracts": "workspace:*",
+    "bullmq": "^5.41.0",
+    "ioredis": "^5.6.0",
+    "pino": "^9.6.0",
+    "zod": "3.25.76"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
+    "start": "node dist/index.js",
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   }
 }
