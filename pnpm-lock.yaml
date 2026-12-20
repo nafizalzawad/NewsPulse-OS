@@ -256,6 +256,9 @@ importers:
 
   apps/web-dashboard:
     dependencies:
+      '@newspulse/design-tokens':
+        specifier: workspace:*
+        version: link:../../packages/design-tokens
       '@newspulse/shared-contracts':
         specifier: workspace:*
         version: link:../../packages/shared-contracts
