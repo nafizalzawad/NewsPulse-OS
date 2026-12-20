@@ -1,0 +1,186 @@
+{
+  "generatedBy": "apps/render-service/scripts/fetch-fonts.mjs",
+  "fontCount": 18,
+  "fonts": [
+    {
+      "family": "Hind Siliguri",
+      "slug": "hind-siliguri",
+      "weight": 400,
+      "format": "truetype",
+      "isBangla": true,
+      "file": "hind-siliguri/hind-siliguri-400.ttf",
+      "bytes": 246764,
+      "sha256": "4b4718bda2202ddabf239510c005d550e39ec5252986b5607e2337c69a8a75e1"
+    },
+    {
+      "family": "Hind Siliguri",
+      "slug": "hind-siliguri",
+      "weight": 600,
+      "format": "truetype",
+      "isBangla": true,
+      "file": "hind-siliguri/hind-siliguri-600.ttf",
+      "bytes": 269372,
+      "sha256": "40a5f30ca50411be3834e5581fbefd1f8942b4f535766f3da818e7b3419c2982"
+    },
+    {
+      "family": "Hind Siliguri",
+      "slug": "hind-siliguri",
+      "weight": 700,
+      "format": "truetype",
+      "isBangla": true,
+      "file": "hind-siliguri/hind-siliguri-700.ttf",
+      "bytes": 284372,
+      "sha256": "1de9cb6e50edac8b7a1bbde6e349bff4efe9a952f6269d99cb9c094dd221bb02"
+    },
+    {
+      "family": "Noto Sans Bengali",
+      "slug": "noto-sans-bengali",
+      "weight": 400,
+      "format": "truetype",
+      "isBangla": true,
+      "file": "noto-sans-bengali/noto-sans-bengali-400.ttf",
+      "bytes": 138780,
+      "sha256": "89e77fc7f35436abc4a972f60701c5f6684b6bfd23e4f73880d7da8132e5c2c9"
+    },
+    {
+      "family": "Noto Sans Bengali",
+      "slug": "noto-sans-bengali",
+      "weight": 600,
+      "format": "truetype",
+      "isBangla": true,
+      "file": "noto-sans-bengali/noto-sans-bengali-600.ttf",
+      "bytes": 139364,
+      "sha256": "285647d0410ab65ddaad8b642459ac9ee083553b0aa0d17ce85f5f19657e4706"
+    },
+    {
+      "family": "Noto Sans Bengali",
+      "slug": "noto-sans-bengali",
+      "weight": 700,
+      "format": "truetype",
+      "isBangla": true,
+      "file": "noto-sans-bengali/noto-sans-bengali-700.ttf",
+      "bytes": 139192,
+      "sha256": "fffa71fbfe82996f030ac55f15f785c9f6b20f540c3e77ea532b065e850d8af4"
+    },
+    {
+      "family": "Noto Sans Bengali",
+      "slug": "noto-sans-bengali",
+      "weight": 800,
+      "format": "truetype",
+      "isBangla": true,
+      "file": "noto-sans-bengali/noto-sans-bengali-800.ttf",
+      "bytes": 139252,
+      "sha256": "2fe8b53d5c894c53d9e8287061ff75d73173526d2640c1fc9135d73f69a84b63"
+    },
+    {
+      "family": "Anek Bangla",
+      "slug": "anek-bangla",
+      "weight": 500,
+      "format": "truetype",
+      "isBangla": true,
+      "file": "anek-bangla/anek-bangla-500.ttf",
+      "bytes": 242304,
+      "sha256": "1291c76830d1e9015e8eb1aead7fa8de8da993831b6fc68eccb3b713a14ab5b9"
+    },
+    {
+      "family": "Anek Bangla",
+      "slug": "anek-bangla",
+      "weight": 700,
+      "format": "truetype",
+      "isBangla": true,
+      "file": "anek-bangla/anek-bangla-700.ttf",
+      "bytes": 244272,
+      "sha256": "5b7ef2f93fe193e01619e7c453e1048aeb8f84578f33c4162eab8e746fd8c668"
+    },
+    {
+      "family": "Anek Bangla",
+      "slug": "anek-bangla",
+      "weight": 800,
+      "format": "truetype",
+      "isBangla": true,
+      "file": "anek-bangla/anek-bangla-800.ttf",
+      "bytes": 244828,
+      "sha256": "27856a55af87d4b2ac46c96ab335f9198118c0e50b5aa228c8376ac784fd25f7"
+    },
+    {
+      "family": "Plus Jakarta Sans",
+      "slug": "plus-jakarta-sans",
+      "weight": 500,
+      "format": "truetype",
+      "isBangla": false,
+      "file": "plus-jakarta-sans/plus-jakarta-sans-500.ttf",
+      "bytes": 63404,
+      "sha256": "b4fc14ec283d54236fd302cdb92546f98ae0ff061ca5ee23453a02bdf4628791"
+    },
+    {
+      "family": "Plus Jakarta Sans",
+      "slug": "plus-jakarta-sans",
+      "weight": 700,
+      "format": "truetype",
+      "isBangla": false,
+      "file": "plus-jakarta-sans/plus-jakarta-sans-700.ttf",
+      "bytes": 63336,
+      "sha256": "32971ad7976930539a11c79ce91ce84092df7f25c5be716b594601842f10a7ae"
+    },
+    {
+      "family": "Plus Jakarta Sans",
+      "slug": "plus-jakarta-sans",
+      "weight": 800,
+      "format": "truetype",
+      "isBangla": false,
+      "file": "plus-jakarta-sans/plus-jakarta-sans-800.ttf",
+      "bytes": 63372,
+      "sha256": "d9e0ddb4a15a0054ad84b4ded3b4b9f354a0b7df426e21a1363d6933728da9d5"
+    },
+    {
+      "family": "Newsreader",
+      "slug": "newsreader",
+      "weight": 500,
+      "format": "truetype",
+      "isBangla": false,
+      "file": "newsreader/newsreader-500.ttf",
+      "bytes": 111588,
+      "sha256": "68c4493c7c6c9aaff48defeeb6408e7ce705efc4c33363de4d9d6f5e07775064"
+    },
+    {
+      "family": "Newsreader",
+      "slug": "newsreader",
+      "weight": 600,
+      "format": "truetype",
+      "isBangla": false,
+      "file": "newsreader/newsreader-600.ttf",
+      "bytes": 111628,
+      "sha256": "04188d5295f4e1100ce91a96b864f15b7af5be976e9fb9cc279af737be804272"
+    },
+    {
+      "family": "Newsreader",
+      "slug": "newsreader",
+      "weight": 700,
+      "format": "truetype",
+      "isBangla": false,
+      "file": "newsreader/newsreader-700.ttf",
+      "bytes": 111520,
+      "sha256": "81d90be46eec4aefac9cf507352f96c4890dbbcb0f7a390091545c1df06f16c6"
+    },
+    {
+      "family": "Space Grotesk",
+      "slug": "space-grotesk",
+      "weight": 500,
+      "format": "truetype",
+      "isBangla": false,
+      "file": "space-grotesk/space-grotesk-500.ttf",
+      "bytes": 69416,
+      "sha256": "3e699ead1876244fa392243054ddefe7cf631b488438828a8a100731a22ab995"
+    },
+    {
+      "family": "Space Grotesk",
+      "slug": "space-grotesk",
+      "weight": 700,
+      "format": "truetype",
+      "isBangla": false,
+      "file": "space-grotesk/space-grotesk-700.ttf",
+      "bytes": 69308,
+      "sha256": "3e756954468ff1cb302dae0414262e72f76a67d87bef3fa1f3226cd0fb9b2d85"
+    }
+  ]
+}

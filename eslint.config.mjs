@@ -19,11 +19,12 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
-    files: ["scripts/**/*.mjs"],
+    files: ["**/scripts/**/*.mjs"],
     languageOptions: {
       globals: {
         Buffer: "readonly",
         console: "readonly",
+        fetch: "readonly",
         process: "readonly",
       },
     },
