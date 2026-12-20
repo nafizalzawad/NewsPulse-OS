@@ -6,7 +6,9 @@
 export * from "./types.js";
 export * from "./tragedy-gate.js";
 export * from "./eligibility-filter.js";
+export * from "./competitor-firewall.js";
 
+import { applyCompetitorFirewall } from "./competitor-firewall.js";
 import { filterEligibleFlights } from "./eligibility-filter.js";
 import { evaluateTragedyGate } from "./tragedy-gate.js";
 import type {
@@ -71,11 +73,34 @@ export function evaluateAdDecision(input: AdDecisionEngineInput): AdEngineDecisi
     };
   }
 
-  // Minimal pass-through after Step 3 so Step 2/3 frozen tests verify active eligibility.
-  // Steps 4 (competitor firewall), 5 (SoV rotation), and 6 (luminance SVG) land in P23.
-  const winner = filtered.eligibleAfterStep3[0];
+  // Step 4 — Bilingual Competitor Collision Firewall
+  const firewall = applyCompetitorFirewall(filtered.eligibleAfterStep3, input.safety.story_text);
+  const collidedFlightIds = firewall.blockedFlights.map((b) => b.flightId);
+
+  if (firewall.eligibleFlights.length === 0) {
+    return {
+      active: false,
+      reason: "COMPETITOR_COLLISION_ALL",
+      ad_slot_height_px: 0,
+      decision_trace: {
+        step_reached: 4,
+        eligible_after_step2: eligibleAfterStep2Ids,
+        eligible_after_step3: eligibleAfterStep3Ids,
+        collided_flight_ids: collidedFlightIds,
+        winning_priority_tier: null,
+        sov_scores: [],
+        reason_codes: firewall.blockedFlights.map(
+          (b) => `${b.flightId}:COMPETITOR_COLLISION:${b.matchedKeyword}`,
+        ),
+      },
+    };
+  }
+
+  // Minimal pass-through after Step 4 so Step 2–4 frozen tests verify active eligibility.
+  // Steps 5 (Priority + SoV rotation) and 6 (luminance SVG + hot-re-render) land in P24.
+  const winner = firewall.eligibleFlights[0];
   if (!winner) {
-    throw new Error("Unreachable: eligibleAfterStep3 checked non-empty");
+    throw new Error("Unreachable: firewall.eligibleFlights checked non-empty");
   }
   return {
     active: true,
@@ -96,13 +121,18 @@ export function evaluateAdDecision(input: AdDecisionEngineInput): AdEngineDecisi
     max_logo_height_px: winner.creative_kit.max_logo_height_px,
     clearspace_px: winner.creative_kit.clearspace_px,
     decision_trace: {
-      step_reached: 3,
+      step_reached: 4,
       eligible_after_step2: eligibleAfterStep2Ids,
       eligible_after_step3: eligibleAfterStep3Ids,
-      collided_flight_ids: [],
+      collided_flight_ids: collidedFlightIds,
       winning_priority_tier: winner.priority_tier,
       sov_scores: [],
-      reason_codes: filtered.diagnostics.map((d) => `${d.flight_id}:${d.reason}`),
+      reason_codes: [
+        ...filtered.diagnostics.map((d) => `${d.flight_id}:${d.reason}`),
+        ...firewall.blockedFlights.map(
+          (b) => `${b.flightId}:COMPETITOR_COLLISION:${b.matchedKeyword}`,
+        ),
+      ],
     },
   };
 }
