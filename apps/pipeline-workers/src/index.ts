@@ -16,8 +16,11 @@ import {
 export * from "./lib/logger.js";
 export * from "./lib/idempotency.js";
 export * from "./lib/cost-circuit-breaker.js";
+export * from "./lib/embeddings.js";
+export * from "./lib/fact-extractor.js";
 export * from "./queues/registry.js";
 export * from "./workers/ingest-worker.js";
+export * from "./workers/cluster-worker.js";
 
 export const PIPELINE_WORKERS_PACKAGE = "@newspulse/pipeline-workers" as const;
 
