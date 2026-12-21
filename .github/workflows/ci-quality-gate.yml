@@ -1,0 +1,206 @@
+name: CI Quality Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  PNPM_VERSION: "12.16.1"
+
+jobs:
+  harness-and-static:
+    name: "1. Harness & Static Integrity"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Audit Antigravity skills budget & frontmatter
+        run: node scripts/harness/audit-skills.mjs
+
+      - name: Audit progressive rules & AGENTS.md cap
+        run: node scripts/harness/audit-rules.mjs
+
+      - name: Run harness hook smoke tests
+        run: node scripts/harness/smoke-test-harness.mjs
+
+      - name: Check Prettier formatting
+        run: pnpm format:check
+
+      - name: Lint root configuration files
+        run: pnpm lint:root
+
+      - name: Strict TypeScript check across all workspaces
+        run: pnpm turbo typecheck
+
+      - name: Zero-warning ESLint across all workspaces
+        run: pnpm turbo lint
+
+  core-unit-and-frozen-tdd:
+    name: "2. Core Unit & Frozen Ad-Engine TDD"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build workspace packages
+        run: pnpm turbo build --filter=!@newspulse/web-dashboard
+
+      - name: Run unit & frozen TDD tests (excluding live DB suite)
+        run: pnpm turbo test --filter=!@newspulse/db-schema
+
+  supabase-rls-pgvector-audit:
+    name: "3. Supabase RLS & pgvector Integration Audit"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 3.7.0
+
+      - name: Start ephemeral local Supabase stack
+        run: supabase start --workdir packages/db-schema
+
+      - name: Reset DB & apply Migrations 0001-0006 + seed.sql
+        run: supabase db reset --workdir packages/db-schema
+
+      - name: Export local Supabase env vars
+        run: |
+          supabase status --workdir packages/db-schema -o env >> "$GITHUB_ENV"
+
+      - name: Run cross-tenant RLS, immutability, HNSW & concurrency tests
+        env:
+          SUPABASE_URL: ${{ env.API_URL }}
+          SUPABASE_ANON_KEY: ${{ env.ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ env.SERVICE_ROLE_KEY }}
+        run: pnpm --filter @newspulse/db-schema test
+
+      - name: Stop ephemeral Supabase stack
+        if: always()
+        run: supabase stop --workdir packages/db-schema --no-backup || true
+
+  docker-bangla-visual-qa:
+    name: "4. Dockerized 25-Case Bangla Visual QA"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build HarfBuzz render-service image
+        run: docker build -f apps/render-service/Dockerfile -t newspulse-render-service:ci .
+
+      - name: Verify bundled Bangla fonts inside container
+        run: |
+          docker run --rm --entrypoint sh newspulse-render-service:ci -c \
+            "fc-list :lang=bn | grep -qi 'Hind Siliguri' && fc-list :lang=bn | grep -qi 'Noto Sans Bengali'"
+
+      - name: Run 25-case Bangla torture suite inside Docker
+        run: |
+          mkdir -p apps/render-service/test-results
+          docker run --rm --init --shm-size=1g \
+            -v "${{ github.workspace }}/apps/render-service/test-results:/app/apps/render-service/test-results" \
+            -e NODE_ENV=test \
+            -e STORAGE_DRIVER=local \
+            newspulse-render-service:ci \
+            sh -c "node /app/apps/render-service/tests/torture-runner.mjs || true"
+          test -f apps/render-service/test-results/bangla-visual-report.html
+          grep -q "25/25 PASSED" apps/render-service/test-results/bangla-visual-report.html
+
+      - name: Upload 25-case Bangla visual HTML report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bangla-visual-report
+          path: apps/render-service/test-results/bangla-visual-report.html
+          retention-days: 14
+
+  nextjs-build-smoke:
+    name: "5. Next.js Production Build Smoke"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build @newspulse/web-dashboard (production)
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://ci-placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+          NEXT_PUBLIC_APP_URL: https://ci-placeholder.newspulse.local
+        run: pnpm turbo build --filter=@newspulse/web-dashboard...
