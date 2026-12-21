@@ -94,30 +94,34 @@ daily_ad_integrity AS (
     ON adv.id = camp.advertiser_id AND adv.org_id = l.org_id
   GROUP BY l.org_id, (l.created_at AT TIME ZONE 'Asia/Dhaka')::DATE
 ),
-daily_sov_variance AS (
+daily_sov_counts AS (
   SELECT
     l.org_id,
     (l.created_at AT TIME ZONE 'Asia/Dhaka')::DATE AS bst_date,
-    ROUND(
-      COALESCE(
-        MAX(
-          ABS(
-            (100.0 * COUNT(*) / NULLIF(SUM(COUNT(*)) OVER (PARTITION BY l.org_id, (l.created_at AT TIME ZONE 'Asia/Dhaka')::DATE), 0))
-            - (100.0 * f.sov_weight / NULLIF(SUM(f.sov_weight) OVER (PARTITION BY l.org_id, (l.created_at AT TIME ZONE 'Asia/Dhaka')::DATE), 0))
-          )
-        ),
-        0.00
-      )::NUMERIC,
-      2
-    ) AS sov_delivery_variance_pct
+    f.id AS flight_id,
+    f.sov_weight,
+    COUNT(*)::NUMERIC AS flight_deliveries
   FROM public.ad_delivery_ledger l
   JOIN public.ad_flights f
     ON f.id = l.flight_id AND f.org_id = l.org_id
   WHERE f.priority_tier = 2
   GROUP BY l.org_id, (l.created_at AT TIME ZONE 'Asia/Dhaka')::DATE, f.id, f.sov_weight
 ),
+daily_sov_variance AS (
+  SELECT
+    org_id,
+    bst_date,
+    ABS(
+      (100.0 * flight_deliveries / NULLIF(SUM(flight_deliveries) OVER (PARTITION BY org_id, bst_date), 0))
+      - (100.0 * sov_weight / NULLIF(SUM(sov_weight) OVER (PARTITION BY org_id, bst_date), 0))
+    ) AS flight_variance_pct
+  FROM daily_sov_counts
+),
 daily_sov_agg AS (
-  SELECT org_id, bst_date, MAX(sov_delivery_variance_pct) AS sov_delivery_variance_pct
+  SELECT
+    org_id,
+    bst_date,
+    ROUND(COALESCE(MAX(flight_variance_pct), 0.00)::NUMERIC, 2) AS sov_delivery_variance_pct
   FROM daily_sov_variance
   GROUP BY org_id, bst_date
 ),

@@ -267,9 +267,7 @@ function startLocalFontServer(fontsDir) {
 
 export async function runBanglaTortureSuite(options = {}) {
   const outRoot = path.resolve(
-    options.outRoot ??
-      process.env["TORTURE_OUT_DIR"] ??
-      path.resolve(__dirname, "../../../../test-results"),
+    options.outRoot ?? process.env["TORTURE_OUT_DIR"] ?? path.resolve(__dirname, "../test-results"),
   );
   const imagesDirName = "bangla-25";
   const imagesDir = path.join(outRoot, imagesDirName);

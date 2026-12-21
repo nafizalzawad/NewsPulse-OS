@@ -19,7 +19,7 @@ Target architecture:
    npx supabase db push
    ```
 4. Verify in SQL Editor:
-   - Migrations `0001` through `0006` applied cleanly.
+   - Migrations `0001` through `0007` applied cleanly.
    - All 18 tenant tables have `relrowsecurity = true` and `relforcerowsecurity = true`.
    - `social_accounts_status_check` allows `'NEEDS_REAUTH'`.
    - `post_analytics` includes `snapshot_status`.
