@@ -23,11 +23,28 @@ const DANGEROUS_SVG_PATTERNS: ReadonlyArray<{ pattern: RegExp; reason: string }>
   { pattern: /<\/script>/i, reason: "Rejected: </script> tag is strictly forbidden in SVGs." },
   { pattern: /\bon[a-z]+\s*=/i, reason: "Rejected: inline event handler attribute detected." },
   { pattern: /javascript\s*:/i, reason: "Rejected: javascript: URI protocol detected." },
-  { pattern: /<foreignObject\b/i, reason: "Rejected: <foreignObject> tag is forbidden in SVGs." },
-  { pattern: /<(?:iframe|embed|object)\b/i, reason: "Rejected: embedded active object detected." },
+  { pattern: /vbscript\s*:/i, reason: "Rejected: vbscript: URI protocol detected." },
+  { pattern: /data\s*:\s*text\/html/i, reason: "Rejected: data:text/html URI detected." },
   {
-    pattern: /<(?:image|use)\b[^>]*(?:href|xlink:href)\s*=\s*["']\s*https?:/i,
-    reason: "Rejected: external HTTP(S) <image>/<use> SSRF reference detected.",
+    pattern: /<!(?:DOCTYPE|ENTITY)\b/i,
+    reason: "Rejected: XML DOCTYPE/ENTITY (XXE) declaration forbidden.",
+  },
+  { pattern: /<foreignObject\b/i, reason: "Rejected: <foreignObject> tag is forbidden in SVGs." },
+  {
+    pattern: /<(?:iframe|embed|object|feImage|animate|set)\b/i,
+    reason: "Rejected: active/animation/embedded fetch element detected in SVG.",
+  },
+  {
+    pattern: /(?:xlink:)?href\s*=\s*["']?\s*(?:https?:|ftp:|file:|\/\/)/i,
+    reason: "Rejected: external/protocol-relative href SSRF reference detected.",
+  },
+  {
+    pattern: /url\s*\(\s*["']?\s*(?:https?:|ftp:|file:|\/\/)/i,
+    reason: "Rejected: external CSS url() SSRF reference detected.",
+  },
+  {
+    pattern: /@import\b/i,
+    reason: "Rejected: CSS @import directive is forbidden in SVGs.",
   },
 ];
 

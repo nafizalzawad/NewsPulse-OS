@@ -8,7 +8,12 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
   const nextRaw = searchParams.get("next") ?? "/app/newsroom";
-  const safeNext = nextRaw.startsWith("/app") ? nextRaw : "/app/newsroom";
+  const isSafeAppPath =
+    /^\/app(?:\/[A-Za-z0-9\-_/?=&%]*)?$/.test(nextRaw) &&
+    !nextRaw.includes("..") &&
+    !nextRaw.includes("\\") &&
+    !nextRaw.startsWith("//");
+  const safeNext = isSafeAppPath ? nextRaw : "/app/newsroom";
 
   if (code) {
     const supabase = await createSupabaseServerClient();

@@ -12,10 +12,15 @@ const SvgValidateBodySchema = z
   .strict();
 
 export async function POST(request: NextRequest) {
+  let ctx;
   try {
-    await getActiveOrgContext();
+    ctx = await getActiveOrgContext();
   } catch {
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
+  }
+
+  if (!["OWNER", "ADMIN", "AD_OPS"].includes(ctx.role)) {
+    return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   }
 
   let body;

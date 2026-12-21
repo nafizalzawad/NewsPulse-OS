@@ -25,6 +25,9 @@ export async function publishTokenVersionAction(params: {
 }): Promise<{ ok: true; tokenVersion: string; rowId: string }> {
   const ctx = await getActiveOrgContext();
   assertCanManageTokens(ctx.role);
+  if (!ctx.brands.some((b) => b.id === params.brandId)) {
+    throw new Error("Forbidden: brand does not belong to active organization.");
+  }
 
   const parsed = BrandDesignTokensSchema.parse({
     ...params.tokens,
