@@ -41,6 +41,7 @@ export * from "./workers/fact-audit-worker.js";
 export * from "./workers/render-orchestrator-worker.js";
 export * from "./workers/publish-worker.js";
 export * from "./workers/analytics-worker.js";
+export * from "./workers/watchdog.js";
 
 export const PIPELINE_WORKERS_PACKAGE = "@newspulse/pipeline-workers" as const;
 
