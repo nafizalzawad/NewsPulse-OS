@@ -150,7 +150,7 @@ export function VisualInspector({
               <p className="font-mono text-xs text-emerald-400 tabular-nums">
                 {post.editorialPayload.highlight_token}
               </p>
-              <p className="pt-2 text-[11px] text-zinc-500">
+              <p className="pt-2 text-[11px] text-zinc-400">
                 No rendered R2 asset attached yet — click Quick Edit or Re-render.
               </p>
             </div>

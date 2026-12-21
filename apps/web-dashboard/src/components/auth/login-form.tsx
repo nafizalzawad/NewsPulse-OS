@@ -119,7 +119,7 @@ export function LoginForm({ nextPath = "/app/newsroom" }: LoginFormProps) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="editor@dhakapulse.media"
-            className="h-10 w-full rounded-md border border-white/10 bg-zinc-950 px-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60"
+            className="h-10 w-full rounded-md border border-white/10 bg-zinc-950 px-3 text-sm text-zinc-100 placeholder:text-zinc-400 focus:border-emerald-500/60"
           />
         </div>
 
@@ -136,7 +136,7 @@ export function LoginForm({ nextPath = "/app/newsroom" }: LoginFormProps) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter operator password"
-              className="h-10 w-full rounded-md border border-white/10 bg-zinc-950 px-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60"
+              className="h-10 w-full rounded-md border border-white/10 bg-zinc-950 px-3 text-sm text-zinc-100 placeholder:text-zinc-400 focus:border-emerald-500/60"
             />
           </div>
         ) : null}
