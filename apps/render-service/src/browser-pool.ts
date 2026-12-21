@@ -116,22 +116,39 @@ export class ChromiumBrowserPool {
   }
 
   public isRequestUrlAllowed(rawUrl: string): boolean {
-    if (
-      rawUrl.startsWith("data:") ||
-      rawUrl.startsWith("blob:") ||
-      rawUrl.startsWith("about:") ||
-      rawUrl.startsWith("file://")
-    ) {
+    if (rawUrl.startsWith("about:") || rawUrl.startsWith("blob:")) {
       return true;
+    }
+    if (rawUrl.startsWith("data:")) {
+      // Allow only inline raster/SVG images and fonts — never data:text/html.
+      return /^data:(?:image\/(?:svg\+xml|png|jpeg|webp)|font\/(?:woff2|woff|ttf|otf))/i.test(
+        rawUrl,
+      );
+    }
+    // SECURITY: Block file:// everywhere EXCEPT strictly inside the bundled fonts directory (no traversal).
+    if (rawUrl.toLowerCase().startsWith("file:")) {
+      const normalized = rawUrl.replace(/\\/g, "/");
+      if (normalized.includes("..") || /%2e/i.test(normalized)) {
+        return false;
+      }
+      return normalized.startsWith("file:///usr/local/share/fonts/newspulse/");
     }
     try {
       const parsed = new URL(rawUrl);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        return false;
+      }
+      // Block cloud metadata link-local IPs unconditionally.
+      if (parsed.hostname === "169.254.169.254" || parsed.hostname === "metadata.google.internal") {
+        return false;
+      }
       if (
         parsed.hostname === "127.0.0.1" ||
         parsed.hostname === "localhost" ||
         parsed.hostname === "::1"
       ) {
-        return true;
+        // Strictly allow local loopback ONLY for render-service static font/artifact paths.
+        return parsed.pathname.startsWith("/fonts/") || parsed.pathname.startsWith("/artifacts/");
       }
       return this.allowedAssetOrigins.has(parsed.origin);
     } catch {

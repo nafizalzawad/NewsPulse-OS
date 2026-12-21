@@ -32,6 +32,23 @@ describe("PR Ad-Ops SVG Security Validator & Competitor Firewall", () => {
         svgContent: `<svg viewBox="0 0 100 40"><image href="https://evil.example/ssrf.png"/></svg>`,
       }).rejectedSecurity,
     ).toBe(true);
+
+    // SEC-03 regression cases: unquoted SSRF, protocol-relative, CSS url(), XXE, data:text/html, active tags
+    const bypassVectors = [
+      `<svg viewBox="0 0 100 40"><image href=http://169.254.169.254/latest/meta-data/></svg>`,
+      `<svg viewBox="0 0 100 40"><image href="//169.254.169.254/meta"/></svg>`,
+      `<svg viewBox="0 0 100 40"><rect style="fill:url(http://evil.example/x.svg)"/></svg>`,
+      `<!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><svg viewBox="0 0 100 40"><text>&xxe;</text></svg>`,
+      `<svg viewBox="0 0 100 40"><a href="data:text/html,<script>alert(1)</script>">x</a></svg>`,
+      `<svg viewBox="0 0 100 40"><feImage href="https://evil.example/a.png"/></svg>`,
+      `<svg viewBox="0 0 100 40"><animate attributeName="href" values="javascript:alert(1)"/></svg>`,
+      `<svg viewBox="0 0 100 40"><style>@import url(https://evil.example/a.css);</style></svg>`,
+    ];
+    for (const payload of bypassVectors) {
+      const res = validateAndSanitizeSvg({ svgContent: payload });
+      expect(res.rejectedSecurity, `Expected bypass blocked: ${payload}`).toBe(true);
+      expect(res.sanitizedSvg).toBeNull();
+    }
   });
 
   it("rejects SVGs missing viewBox or failing dark/light WCAG AA contrast", () => {
