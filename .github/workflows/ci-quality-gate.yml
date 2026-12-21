@@ -119,18 +119,35 @@ jobs:
       - name: Start ephemeral local Supabase stack
         run: supabase start --workdir packages/db-schema
 
-      - name: Reset DB & apply Migrations 0001-0006 + seed.sql
+      - name: Reset DB & apply Migrations 0001-0007 + seed.sql
         run: supabase db reset --workdir packages/db-schema
 
       - name: Export local Supabase env vars
         run: |
-          supabase status --workdir packages/db-schema -o env >> "$GITHUB_ENV"
+          supabase status --workdir packages/db-schema -o json | node -e '
+            const fs = require("node:fs");
+            const raw = fs.readFileSync(0, "utf8");
+            const data = JSON.parse(raw);
+            const strip = (v) => typeof v === "string" ? v.replace(/^"|"$/g, "").trim() : "";
+            const url = strip(data.API_URL ?? data.api_url ?? data.api?.url);
+            const anon = strip(data.ANON_KEY ?? data.auth_anon_key ?? data.PUBLISHABLE_KEY ?? data.auth?.anon_key);
+            const svc = strip(data.SERVICE_ROLE_KEY ?? data.auth_service_role_key ?? data.SECRET_KEY ?? data.auth?.service_role_key);
+            if (!url || !anon || !svc) {
+              console.error("Missing required Supabase status fields. Keys present:", Object.keys(data));
+              process.exit(1);
+            }
+            console.log(`::add-mask::${anon}`);
+            console.log(`::add-mask::${svc}`);
+            const lines = [
+              `SUPABASE_URL=${url}`,
+              `SUPABASE_ANON_KEY=${anon}`,
+              `SUPABASE_SERVICE_ROLE_KEY=${svc}`,
+            ];
+            fs.appendFileSync(process.env.GITHUB_ENV, lines.join("\n") + "\n");
+            console.log("Exported SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY (unquoted).");
+          '
 
       - name: Run cross-tenant RLS, immutability, HNSW & concurrency tests
-        env:
-          SUPABASE_URL: ${{ env.API_URL }}
-          SUPABASE_ANON_KEY: ${{ env.ANON_KEY }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ env.SERVICE_ROLE_KEY }}
         run: pnpm --filter @newspulse/db-schema test
 
       - name: Stop ephemeral Supabase stack
@@ -159,12 +176,15 @@ jobs:
       - name: Run 25-case Bangla torture suite inside Docker
         run: |
           mkdir -p apps/render-service/test-results
+          chmod 777 apps/render-service/test-results
           docker run --rm --init --shm-size=1g \
+            -v "${{ github.workspace }}/apps/render-service/tests:/app/apps/render-service/tests:ro" \
             -v "${{ github.workspace }}/apps/render-service/test-results:/app/apps/render-service/test-results" \
             -e NODE_ENV=test \
             -e STORAGE_DRIVER=local \
+            -e TORTURE_OUT_DIR=/app/apps/render-service/test-results \
             newspulse-render-service:ci \
-            sh -c "node /app/apps/render-service/tests/torture-runner.mjs || true"
+            node /app/apps/render-service/tests/torture-runner.mjs
           test -f apps/render-service/test-results/bangla-visual-report.html
           grep -q "25/25 PASSED" apps/render-service/test-results/bangla-visual-report.html
 
@@ -173,7 +193,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bangla-visual-report
-          path: apps/render-service/test-results/bangla-visual-report.html
+          path: apps/render-service/test-results/
           retention-days: 14
 
   nextjs-build-smoke:
