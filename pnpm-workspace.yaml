@@ -4,3 +4,6 @@ packages:
 allowBuilds:
   esbuild: true
   msgpackr-extract: true
+overrides:
+  "@types/react": "19.3.4"
+  "@types/react-dom": "19.3.0"

@@ -6,6 +6,7 @@ import {
   AdCreativeKitSchema,
   BrandDesignTokensSchema,
   RenderBatchV2Schema,
+  captureErrorEvent,
   type AdCreativeKit,
   type BrandDesignTokens,
   type RenderBatchV2,
@@ -325,6 +326,15 @@ export function buildRenderServer(options: RenderServerOptions = {}): FastifyIns
       .header("Content-Type", "application/pdf")
       .header("Cache-Control", "no-store")
       .send(pdfBuffer);
+  });
+
+  app.addHook("onError", async (req, _reply, error) => {
+    await captureErrorEvent({
+      service: "@newspulse/render-service",
+      severity: "ERROR",
+      error,
+      tags: { method: req.method, route: req.url },
+    });
   });
 
   app.addHook("onClose", async () => {
