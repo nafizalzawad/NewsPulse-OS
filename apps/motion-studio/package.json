@@ -3,12 +3,30 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Placeholder workspace for the Phase 2 Remotion motion-graphics worker.",
+  "description": "Phase 2 Remotion motion-graphics worker for 1080x1920 Reels and Shorts.",
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run --passWithNoTests",
-    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+    "studio": "remotion studio src/remotion-entry.ts",
+    "render:sample": "remotion render src/remotion-entry.ts NewsPulseBriefReel out/sample-reel.mp4 --codec=h264 --pixel-format=yuv420p --frames=0-299",
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('out', { recursive: true, force: true }); })\""
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.787.0",
+    "@newspulse/design-tokens": "workspace:*",
+    "@newspulse/shared-contracts": "workspace:*",
+    "@remotion/bundler": "4.0.300",
+    "@remotion/cli": "4.0.300",
+    "@remotion/renderer": "4.0.300",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.300",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0"
   }
 }
