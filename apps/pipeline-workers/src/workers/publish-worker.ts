@@ -5,14 +5,8 @@ import {
   recordPublishedTimestamp,
   type RedisPacerClient,
 } from "../lib/publish-pacer.js";
-import {
-  publishFacebookPhoto,
-  publishInstagramCarousel,
-  publishInstagramSingle,
-  publishThreadsPost,
-  type MetaPublishResult,
-  type MetaPublisherOptions,
-} from "../publishers/meta-publisher.js";
+import type { MetaPublisherOptions } from "../publishers/meta-publisher.js";
+import { resolvePublisherAdapter, type PublisherRegistryConfig } from "../publishers/registry.js";
 import {
   ANALYTICS_SNAPSHOT_DELAYS_MS,
   type HarvestAnalyticsPayload,
@@ -38,6 +32,12 @@ export interface PublishContentContext {
   caption: string;
   imageUrl: string;
   carouselImageUrls?: readonly string[];
+  sourceUrl?: string;
+  channelUsername?: string;
+  channelUrl?: string;
+  pdfDocumentUrl?: string;
+  documentTitle?: string;
+  adapterId?: string;
 }
 
 export interface PublishSocialRepository {
@@ -73,6 +73,7 @@ export interface PublishWorkerDeps {
   redis: RedisPacerClient;
   analyticsQueue: AnalyticsQueueProducer;
   metaOptions?: MetaPublisherOptions;
+  publisherRegistryConfig?: PublisherRegistryConfig;
   nowMsFn?: () => number;
   onDeferJob?: (delayMs: number, nextEligibleAtIso: string) => Promise<void> | void;
 }
@@ -98,18 +99,11 @@ export type PublishSocialOutcome =
       rateLimitHintMs: number | null;
     };
 
-function resolvePlatformChannel(platform: string): "FACEBOOK" | "INSTAGRAM" | "THREADS" {
-  const low = platform.toLowerCase();
-  if (low.includes("fb") || low.includes("facebook")) return "FACEBOOK";
-  if (low.includes("thread")) return "THREADS";
-  return "INSTAGRAM";
-}
-
 /**
  * Execute a `publish-social` BullMQ job safely:
  * 1. Idempotency check (`publish_jobs.idempotency_key`) prevents duplicate publishes on crash retry.
  * 2. Anti-spam pacing (`brand.min_post_interval_minutes`, default 35 min) defers cleanly without dropping.
- * 3. Dispatches to Meta Graph publisher (FB Photo, IG Single, IG Carousel, or Threads).
+ * 3. Routes through the unified `SocialPublisherAdapter` registry (Meta, Telegram, LinkedIn, feature-flagged X).
  * 4. Persists `publish_jobs` PUBLISHED state, updates matching `ad_delivery_ledger.live_post_url`,
  *    and schedules delayed `harvest-analytics` jobs at `+2h`, `+24h`, and `+48h`.
  */
@@ -152,50 +146,27 @@ export async function processPublishSocialJob(
     };
   }
 
-  const channel = resolvePlatformChannel(job.platform);
-  let publishResult: MetaPublishResult;
+  const registryConfig: PublisherRegistryConfig = {
+    ...(deps.publisherRegistryConfig ?? {}),
+    ...(deps.metaOptions !== undefined && deps.publisherRegistryConfig?.metaOptions === undefined
+      ? { metaOptions: deps.metaOptions }
+      : {}),
+  };
 
-  if (channel === "FACEBOOK") {
-    publishResult = await publishFacebookPhoto(
-      {
-        pageId: ctx.externalAccountId,
-        accessToken: ctx.accessToken,
-        imageUrl: ctx.imageUrl,
-        caption: ctx.caption,
-      },
-      deps.metaOptions,
-    );
-  } else if (channel === "THREADS") {
-    publishResult = await publishThreadsPost(
-      {
-        threadsUserId: ctx.externalAccountId,
-        accessToken: ctx.accessToken,
-        text: ctx.caption,
-        imageUrl: ctx.imageUrl,
-      },
-      deps.metaOptions,
-    );
-  } else if (ctx.carouselImageUrls && ctx.carouselImageUrls.length >= 4) {
-    publishResult = await publishInstagramCarousel(
-      {
-        igUserId: ctx.externalAccountId,
-        accessToken: ctx.accessToken,
-        imageUrls: ctx.carouselImageUrls,
-        caption: ctx.caption,
-      },
-      deps.metaOptions,
-    );
-  } else {
-    publishResult = await publishInstagramSingle(
-      {
-        igUserId: ctx.externalAccountId,
-        accessToken: ctx.accessToken,
-        imageUrl: ctx.imageUrl,
-        caption: ctx.caption,
-      },
-      deps.metaOptions,
-    );
-  }
+  const adapter = resolvePublisherAdapter(job.platform, registryConfig);
+  const publishResult = await adapter.publish({
+    externalAccountId: ctx.externalAccountId,
+    accessToken: ctx.accessToken,
+    caption: ctx.caption,
+    imageUrl: ctx.imageUrl,
+    ...(ctx.carouselImageUrls !== undefined ? { carouselImageUrls: ctx.carouselImageUrls } : {}),
+    ...(ctx.sourceUrl !== undefined ? { sourceUrl: ctx.sourceUrl } : {}),
+    ...(ctx.channelUsername !== undefined ? { channelUsername: ctx.channelUsername } : {}),
+    ...(ctx.channelUrl !== undefined ? { channelUrl: ctx.channelUrl } : {}),
+    ...(ctx.pdfDocumentUrl !== undefined ? { pdfDocumentUrl: ctx.pdfDocumentUrl } : {}),
+    ...(ctx.documentTitle !== undefined ? { documentTitle: ctx.documentTitle } : {}),
+    ...(ctx.adapterId !== undefined ? { adapterId: ctx.adapterId } : {}),
+  });
 
   const publishedAtMs = (deps.nowMsFn ?? Date.now)();
   const publishedAtIso = new Date(publishedAtMs).toISOString();
