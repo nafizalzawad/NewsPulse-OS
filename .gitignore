@@ -52,3 +52,6 @@ Desktop.ini
 .idea/
 *.swp
 *.swo
+
+# Local Vercel project link
+.vercel/
