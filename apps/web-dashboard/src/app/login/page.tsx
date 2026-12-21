@@ -35,8 +35,8 @@ export default async function LoginPage({
 
       <LoginForm nextPath={params.next ?? "/app/newsroom"} />
 
-      <div className="mt-8 flex items-center gap-2 font-mono text-[11px] text-zinc-500">
-        <Shield className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
+      <div className="mt-8 flex items-center gap-2 font-mono text-[11px] text-zinc-400">
+        <Shield className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
         <span>Asia/Dhaka (BST) operational window · v2.0</span>
       </div>
     </main>
