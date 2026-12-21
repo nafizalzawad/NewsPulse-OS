@@ -1,0 +1,60 @@
+# =============================================================================
+# NewsPulse OS v2.0 — Production Caddy 2 Reverse Proxy
+# Automatic Let's Encrypt TLS exposing ONLY:
+#   1. render-internal.{$NEWSPULSE_DOMAIN}  (internal Fastify render API)
+#   2. webhook.{$NEWSPULSE_DOMAIN}          (Telegram webhook receiver ONLY)
+# Redis (6379) is NEVER exposed externally.
+# =============================================================================
+
+{
+	email {$ACME_EMAIL}
+}
+
+# Internal HarfBuzz render service (protected by X-Internal-Service-Key + optional IP/CF Zero Trust)
+render-internal.{$NEWSPULSE_DOMAIN} {
+	# Optional: uncomment and restrict to Vercel/Cloudflare egress CIDRs or place behind Cloudflare Zero Trust
+	# @blocked not remote_ip 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22
+	# respond @blocked 403
+
+	@missing_key not header X-Internal-Service-Key *
+	handle @missing_key {
+		respond "Forbidden" 403
+	}
+
+	reverse_proxy render-service:4010 {
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+}
+
+# Telegram operator webhook endpoint (rejects every path except the webhook route)
+webhook.{$NEWSPULSE_DOMAIN} {
+	@telegram_webhook {
+		method POST
+		path /telegram/webhook
+		header X-Telegram-Bot-Api-Secret-Token *
+	}
+
+	handle @telegram_webhook {
+		reverse_proxy pipeline-workers:4020 {
+			header_up X-Real-IP {remote_host}
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+
+	handle {
+		respond "Not Found" 404
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+}
