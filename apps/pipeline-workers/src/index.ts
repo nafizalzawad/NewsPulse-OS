@@ -24,6 +24,7 @@ export * from "./lib/visual-waterfall.js";
 export * from "./prompts/editorial-rewriter.js";
 export * from "./prompts/fact-auditor.js";
 export * from "./queues/registry.js";
+export * from "./telegram/operator-bot.js";
 export * from "./workers/ingest-worker.js";
 export * from "./workers/cluster-worker.js";
 export * from "./workers/editorial-worker.js";
