@@ -30,6 +30,8 @@ export * from "./publishers/telegram-channel-publisher.js";
 export * from "./publishers/linkedin-publisher.js";
 export * from "./publishers/x-publisher.js";
 export * from "./publishers/registry.js";
+export * from "./security/token-vault.js";
+export * from "./security/token-rotation-worker.js";
 export * from "./queues/registry.js";
 export * from "./telegram/operator-bot.js";
 export * from "./workers/ingest-worker.js";
