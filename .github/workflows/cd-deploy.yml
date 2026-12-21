@@ -1,0 +1,168 @@
+name: CD Production Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Image tag to deploy (defaults to git SHA)"
+        required: false
+        type: string
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: cd-production-deploy
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+  RENDER_IMAGE: ghcr.io/${{ github.repository_owner }}/newspulse-render-service
+  WORKERS_IMAGE: ghcr.io/${{ github.repository_owner }}/newspulse-pipeline-workers
+
+jobs:
+  migration-dry-run:
+    name: "1. Supabase Migration Dry-Run"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 3.7.0
+
+      - name: Dry-run pending migrations against production
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}" --workdir packages/db-schema
+          supabase db push --dry-run --workdir packages/db-schema
+
+  build-and-push-images:
+    name: "2. Build & Push Docker Images (GHCR)"
+    needs: migration-dry-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      deploy_tag: ${{ steps.meta.outputs.deploy_tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compute deploy image tag
+        id: meta
+        run: |
+          TAG="${{ github.event.inputs.image_tag || github.ref_name }}"
+          TAG="${TAG//\//-}"
+          echo "deploy_tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push render-service image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/render-service/Dockerfile
+          push: true
+          tags: |
+            ${{ env.RENDER_IMAGE }}:${{ steps.meta.outputs.deploy_tag }}
+            ${{ env.RENDER_IMAGE }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and push pipeline-workers image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/pipeline-workers/Dockerfile
+          push: true
+          tags: |
+            ${{ env.WORKERS_IMAGE }}:${{ steps.meta.outputs.deploy_tag }}
+            ${{ env.WORKERS_IMAGE }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-to-vps:
+    name: "3. SSH Deploy & Auto-Rollback"
+    needs: build-and-push-images
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - name: Deploy containers to VPS with 45s healthcheck rollback
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_SSH_PORT || 22 }}
+          script_stop: true
+          script: |
+            set -euo pipefail
+            cd /opt/newspulse/infra/production
+
+            DEPLOY_TAG="${{ needs.build-and-push-images.outputs.deploy_tag }}"
+            PREV_RENDER_ID="$(docker inspect --format='{{.Image}}' newspulse-render-service 2>/dev/null || true)"
+            PREV_WORKERS_ID="$(docker inspect --format='{{.Image}}' newspulse-pipeline-workers 2>/dev/null || true)"
+
+            echo "${{ secrets.GHCR_READ_TOKEN }}" | docker login ghcr.io -u "${{ github.repository_owner }}" --password-stdin
+
+            if [[ -n "${PREV_RENDER_ID}" ]]; then
+              docker tag "${PREV_RENDER_ID}" "newspulse-render-service:rollback" || true
+            fi
+            if [[ -n "${PREV_WORKERS_ID}" ]]; then
+              docker tag "${PREV_WORKERS_ID}" "newspulse-pipeline-workers:rollback" || true
+            fi
+
+            export RENDER_IMAGE_REF="${{ env.RENDER_IMAGE }}:${DEPLOY_TAG}"
+            export WORKERS_IMAGE_REF="${{ env.WORKERS_IMAGE }}:${DEPLOY_TAG}"
+
+            docker pull "${RENDER_IMAGE_REF}"
+            docker pull "${WORKERS_IMAGE_REF}"
+
+            docker tag "${RENDER_IMAGE_REF}" newspulse-os-prod-render-service:latest
+            docker tag "${WORKERS_IMAGE_REF}" newspulse-os-prod-pipeline-workers:latest
+
+            docker compose -f docker-compose.prod.yml up -d --no-build render-service pipeline-workers
+
+            # Healthcheck loop: 9 attempts * 5s = 45s ceiling before automatic rollback.
+            HEALTHY="false"
+            for i in $(seq 1 9); do
+              if docker exec newspulse-render-service node -e "fetch('http://127.0.0.1:4010/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then
+                HEALTHY="true"
+                echo "Healthcheck PASSED on attempt ${i}/9"
+                break
+              fi
+              echo "Waiting for /health (${i}/9)..."
+              sleep 5
+            done
+
+            if [[ "${HEALTHY}" != "true" ]]; then
+              echo "ERROR: /health failed after 45s — rolling back!" >&2
+              if docker image inspect newspulse-render-service:rollback >/dev/null 2>&1; then
+                docker tag newspulse-render-service:rollback newspulse-os-prod-render-service:latest
+              fi
+              if docker image inspect newspulse-pipeline-workers:rollback >/dev/null 2>&1; then
+                docker tag newspulse-pipeline-workers:rollback newspulse-os-prod-pipeline-workers:latest
+              fi
+              docker compose -f docker-compose.prod.yml up -d --no-build render-service pipeline-workers
+              exit 1
+            fi
+
+            echo "Deployment of ${DEPLOY_TAG} succeeded cleanly."
